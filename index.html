@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#7c5cff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EarnIt">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="styles.css">
+<title>EarnIt — Earn Points, Reward Yourself</title>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">🎮 EarnIt</div>
+    <div class="wallet"><span class="coin">🪙</span><span id="balance">0</span><span class="wallet-label">pts</span></div>
+  </header>
+
+  <div class="level-card">
+    <div class="level-badge">Lv <span id="level">1</span></div>
+    <div class="xp-wrap">
+      <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+      <div class="xp-label" id="xpLabel">0/100 XP</div>
+    </div>
+    <div class="streak">🔥 <span id="streak">0</span></div>
+  </div>
+
+  <main id="views">
+
+    <section id="view-home" class="view active">
+      <h2 class="section-title cat-fitness-title">Fitness</h2>
+      <div class="activity-grid" id="fitnessGrid"></div>
+      <h2 class="section-title cat-growth-title">Growth</h2>
+      <div class="activity-grid" id="growthGrid"></div>
+    </section>
+
+    <section id="view-rewards" class="view">
+      <h2 class="section-title">Your Rewards</h2>
+      <div class="reward-list" id="rewardList"></div>
+      <button class="btn-block" id="addRewardBtn">+ Add Reward</button>
+      <button class="btn-block btn-outline" id="customRedeemBtn">💸 Quick Redeem (any amount)</button>
+    </section>
+
+    <section id="view-history" class="view">
+      <h2 class="section-title">History</h2>
+      <div id="historyList"></div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <h2 class="section-title">Settings</h2>
+
+      <div class="settings-block">
+        <label class="qty-label">1 point equals</label>
+        <div class="rate-row">
+          <input id="rateInput" type="number" min="1">
+          <input id="currencyInput" type="text" maxlength="4">
+        </div>
+      </div>
+
+      <div class="settings-block">
+        <label class="qty-label">Activities & point values</label>
+        <div id="activityManageList"></div>
+        <button class="btn-block btn-outline" id="addActivityBtn">+ Add Activity</button>
+      </div>
+
+      <div class="settings-block">
+        <label class="qty-label">Backup</label>
+        <button class="btn-block btn-outline" id="exportBtn">⬇ Export Backup</button>
+        <label class="btn-block btn-outline file-label">
+          ⬆ Import Backup
+          <input id="importFile" type="file" accept="application/json" hidden>
+        </label>
+      </div>
+
+      <div class="settings-block">
+        <button class="btn-block btn-danger" id="resetBtn">Reset All Data</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home"><span>🏠</span>Home</button>
+    <button class="nav-btn" data-view="rewards"><span>🎁</span>Rewards</button>
+    <button class="nav-btn" data-view="history"><span>📜</span>History</button>
+    <button class="nav-btn" data-view="settings"><span>⚙️</span>Settings</button>
+  </nav>
+
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

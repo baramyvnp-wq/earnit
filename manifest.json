@@ -1,0 +1,15 @@
+{
+  "name": "EarnIt — Gamified Habits",
+  "short_name": "EarnIt",
+  "description": "Earn points for exercise & productivity, redeem for real rewards you choose.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121118",
+  "theme_color": "#7c5cff",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
