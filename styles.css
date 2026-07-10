@@ -138,11 +138,12 @@ html, body {
   box-shadow: var(--shadow);
   text-align: left;
   font-family: inherit;
+  color: var(--text);
   transition: transform 0.12s ease;
 }
 .activity-card:active { transform: scale(0.96); }
 .ac-icon { font-size: 26px; }
-.ac-name { font-weight: 700; font-size: 14px; }
+.ac-name { font-weight: 700; font-size: 14px; color: var(--text); }
 .ac-points { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
 .cat-fitness .ac-points { color: var(--fitness); background: var(--fitness-bg); }
 .cat-growth .ac-points { color: var(--growth); background: var(--growth-bg); }
