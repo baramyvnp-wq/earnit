@@ -120,7 +120,8 @@ textarea{min-height:80px;resize:vertical}
 pre{background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;margin:0;overflow-x:auto}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .acts a,.acts button{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;border:0;font-weight:700;text-decoration:none;padding:0 14px}
-.wa{background:#1fa855;color:#fff}.em{background:var(--blue);color:#fff}.cp{background:var(--soft);color:var(--ink)!important;border:2px solid var(--line)!important}
+.wa{background:#1fa855;color:#fff}
+.wa.big{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;font-size:18px;font-weight:800;text-decoration:none;text-align:center;padding:0 16px}.em{background:var(--blue);color:#fff}.cp{background:var(--soft);color:var(--ink)!important;border:2px solid var(--line)!important}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0d1530;color:#fff;padding:12px 20px;border-radius:999px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -205,14 +206,12 @@ pre{background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;
       <button class="go" type="submit" data-t="place"></button>
     </form>
     <div class="done" id="done" hidden>
-      <p style="margin:0" id="doneText"></p>
+      <p style="margin:0;font-weight:500" id="doneText"></p>
+      <a class="wa big" id="sendWa" target="_blank" rel="noopener" data-t="sendWa"></a>
       <pre id="summary"></pre>
-      <div class="acts">
-        <a class="wa" id="sendWa" target="_blank" rel="noopener" data-t="sendWa"></a>
-        <button class="cp" id="copyOrder" data-t="copy"></button>
-      </div>
+      <div class="acts"><button class="cp" id="copyOrder" data-t="copy"></button></div>
       <p class="note" id="sendNote" style="margin:0"></p>
-      <button class="go" id="newOrder" style="background:var(--ink);color:var(--bg)" data-t="finish"></button>
+      <button class="go" id="newOrder" style="background:var(--ink);color:var(--bg)" data-t="finish" hidden></button>
     </div>
   </div>
 </div>
@@ -249,8 +248,8 @@ const T = {
   fProv:"Province", choose:"Choose…", fBranch:"Branch or village & district to collect from", fBranchHint:"Not sure? Leave it blank and we'll ask you on WhatsApp.",
   fPay:"Payment", pays:["Bank transfer / BCEL One QR","Cash on delivery (COD)"], fNote:"Notes (optional)",
   place:"Place order", need:"Please fill in: ", nName:"name", nPhone:"phone", nProv:"province",
-  sendTitle:"Send your order", doneText:"Your order is ready. Tap the green button to send it to us on WhatsApp, and we'll reply to confirm.",
-  sendWa:"Send on WhatsApp", copy:"Copy order", finish:"Done",
+  sendTitle:"Send your order", doneText:"Almost done: your order hasn't reached us yet. Tap the green button to open WhatsApp with your order already written, then press send in WhatsApp. We'll reply to confirm.",
+  sendWa:"Send order on WhatsApp", copy:"Copy order", finish:"I've sent it — finish",
   sendNote:p=>`If WhatsApp doesn't open, copy the order and send it to ${p}.`,
   added:n=>`${n} added to cart`, copied:"Order copied", thanks:"Thank you! We'll message you soon.",
   msg:{order:"New order", date:"Date", sub:"Subtotal", total:"TOTAL", ship:"Shipping: paid at branch", name:"Name", phone:"Phone", courier:"Courier", prov:"Province", branch:"Branch / location", ask:"please advise", pay:"Payment", note:"Notes"}
@@ -275,8 +274,8 @@ const T = {
   fProv:"ແຂວງ", choose:"ເລືອກ…", fBranch:"ສາຂາ ຫຼື ບ້ານ, ເມືອງ ທີ່ສະດວກຮັບເຄື່ອງ", fBranchHint:"ບໍ່ແນ່ໃຈ? ປະວ່າງໄວ້ ພວກເຮົາຈະຖາມທາງ WhatsApp.",
   fPay:"ການຊຳລະເງິນ", pays:["ໂອນເງິນ / BCEL One QR","ເກັບເງິນປາຍທາງ (COD)"], fNote:"ໝາຍເຫດ (ບໍ່ບັງຄັບ)",
   place:"ຢືນຢັນອໍເດີ", need:"ກະລຸນາໃສ່: ", nName:"ຊື່", nPhone:"ເບີໂທ", nProv:"ແຂວງ",
-  sendTitle:"ສົ່ງອໍເດີ", doneText:"ອໍເດີຂອງທ່ານພ້ອມແລ້ວ. ກົດປຸ່ມສີຂຽວເພື່ອສົ່ງຫາພວກເຮົາທາງ WhatsApp ແລ້ວພວກເຮົາຈະຕອບກັບເພື່ອຢືນຢັນ.",
-  sendWa:"ສົ່ງທາງ WhatsApp", copy:"ສຳເນົາອໍເດີ", finish:"ສຳເລັດ",
+  sendTitle:"ສົ່ງອໍເດີ", doneText:"ເກືອບແລ້ວ: ອໍເດີຍັງບໍ່ທັນເຖິງພວກເຮົາ. ກົດປຸ່ມສີຂຽວ ເພື່ອເປີດ WhatsApp ທີ່ມີຂໍ້ຄວາມອໍເດີຂຽນໄວ້ແລ້ວ ຈາກນັ້ນກົດສົ່ງໃນ WhatsApp. ພວກເຮົາຈະຕອບກັບເພື່ອຢືນຢັນ.",
+  sendWa:"ສົ່ງອໍເດີທາງ WhatsApp", copy:"ສຳເນົາອໍເດີ", finish:"ສົ່ງແລ້ວ — ສຳເລັດ",
   sendNote:p=>`ຖ້າ WhatsApp ບໍ່ເປີດ ໃຫ້ສຳເນົາອໍເດີ ແລ້ວສົ່ງໄປທີ່ ${p}.`,
   added:n=>`ເພີ່ມ ${n} ໃສ່ກະຕ່າແລ້ວ`, copied:"ສຳເນົາແລ້ວ", thanks:"ຂອບໃຈ! ພວກເຮົາຈະທັກຫາໄວໆນີ້.",
   msg:{order:"ອໍເດີໃໝ່", date:"ວັນທີ", sub:"ຄ່າສິນຄ້າ", total:"ລວມທັງໝົດ", ship:"ຄ່າຂົນສົ່ງ: ຈ່າຍທີ່ສາຂາ", name:"ຊື່", phone:"ເບີໂທ", courier:"ຂົນສົ່ງ", prov:"ແຂວງ", branch:"ສາຂາ / ສະຖານທີ່", ask:"ກະລຸນາແນະນຳ", pay:"ຊຳລະ", note:"ໝາຍເຫດ"}
@@ -456,9 +455,12 @@ $("#form").addEventListener("submit", e => {
   const d = new Date(), pad = x => String(x).padStart(2,"0");
   lastOrder = { id:`CS${d.getFullYear()%100}${pad(d.getMonth()+1)}${pad(d.getDate())}-${Math.floor(Math.random()*9000)+1000}`, date:d, items:Object.entries(cart), sub:subtotal(), v };
   showOrder();
+  $("#newOrder").hidden = true;
   $("#form").hidden = true; $("#done").hidden = false; $("#mTitle").textContent = t("sendTitle");
 });
+$("#sendWa").addEventListener("click", () => { $("#newOrder").hidden = false; });
 $("#copyOrder").addEventListener("click", async () => {
+  $("#newOrder").hidden = false;
   try{ await navigator.clipboard.writeText($("#summary").textContent); toast(t("copied")); }
   catch{ const r=document.createRange(); r.selectNodeContents($("#summary")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
