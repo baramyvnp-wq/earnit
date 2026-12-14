@@ -67,7 +67,7 @@ window.SHOPDATA = {
       id: "swift-block-3x3",
       photo: "images/swift-block-3x3.jpg",
       price: 219000,
-      stock: 5,              // example number — change to your real stock
+      stock: 0,              // in transit from China (see the Website tab in the Google Sheet)
       preorder: "7-15",
       faces: ["W", "R", "G"],
       en: { name: "Swift Block 3×3",
@@ -79,7 +79,7 @@ window.SHOPDATA = {
       id: "gan-356-me",
       photo: "images/gan-356-me.jpg",
       price: 449000,
-      stock: 2,              // example number
+      stock: 0,              // in transit from China
       preorder: "7-15",
       faces: ["W", "R", "B"],
       tag: "pro",
@@ -92,7 +92,7 @@ window.SHOPDATA = {
       id: "swift-block-super-maglev",
       photo: "images/swift-block-super-maglev.jpg",
       price: null,
-      stock: 0,              // example: not in the shop yet, so it shows as pre-order
+      stock: 0,              // ordered, not arrived yet
       preorder: "7-15",
       faces: ["Y", "G", "O"],
       tag: "new",
