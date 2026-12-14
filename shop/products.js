@@ -47,6 +47,7 @@ window.SHOPDATA = {
   products: [
     {
       id: "swift-block-3x3",
+      photo: "images/swift-block-3x3.jpg",
       price: 219000,
       faces: ["W", "R", "G"],
       en: { name: "Swift Block 3×3",
@@ -56,6 +57,7 @@ window.SHOPDATA = {
     },
     {
       id: "gan-356-me",
+      photo: "images/gan-356-me.jpg",
       price: 449000,
       faces: ["W", "R", "B"],
       tag: "pro",
@@ -66,6 +68,7 @@ window.SHOPDATA = {
     },
     {
       id: "swift-block-super-maglev",
+      photo: "images/swift-block-super-maglev.jpg",
       price: null,
       faces: ["Y", "G", "O"],
       tag: "new",
