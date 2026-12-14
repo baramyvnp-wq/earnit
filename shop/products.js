@@ -18,6 +18,23 @@
     Give it a new id (letters, numbers and - only) and change the text.
     ສຳເນົາທັງບລັອກ ຕັ້ງແຕ່ {  ຫາ  },  ແລ້ວວາງຕໍ່ທ້າຍ. ຕັ້ງ id ໃໝ່ ແລະ ປ່ຽນຂໍ້ຄວາມ.
 
+  STOCK / ສະຕັອກ
+      stock: 5,          ← pieces in the shop: shows "Ready to ship · 5 in stock"
+                           ຈຳນວນທີ່ມີໃນຮ້ານ: ສະແດງ "ພ້ອມສົ່ງ · ເຫຼືອ 5 ລູກ"
+      stock: "",         ← ready to ship, without showing a number / ພ້ອມສົ່ງ ບໍ່ສະແດງຈຳນວນ
+      stock: 0,          ← none in the shop / ບໍ່ມີໃນຮ້ານ
+      preorder: "7-15",  ← with stock 0: "Pre-order · arrives in 7-15 days"
+                           ເມື່ອ stock ເປັນ 0: "ສັ່ງຈອງ · ໄດ້ຮັບພາຍໃນ 7-15 ມື້"
+      preorder: "",      ← with stock 0: "Sold out", customers cannot add it
+                           ເມື່ອ stock ເປັນ 0: "ໝົດແລ້ວ" ລູກຄ້າເພີ່ມໃສ່ກະຕ່າບໍ່ໄດ້
+
+  EASIER: USE A GOOGLE SHEET / ງ່າຍກວ່າ: ໃຊ້ Google Sheet
+    Put the published CSV link of your stock sheet in  sheetCsvUrl  below.
+    Then you change price and stock in the sheet on your phone, and the site
+    follows within a few minutes. Values in the sheet win over this file.
+    ໃສ່ລິ້ງ CSV ຂອງ Google Sheet ໃນ sheetCsvUrl ລຸ່ມນີ້. ຫຼັງຈາກນັ້ນ ປ່ຽນລາຄາ
+    ແລະ ສະຕັອກໃນ Sheet ໄດ້ຈາກໂທລະສັບ ເວັບຈະອັບເດດພາຍໃນບໍ່ເທົ່າໃດນາທີ.
+
   HOW TO HIDE A PRODUCT (sold out) / ວິທີເຊື່ອງສິນຄ້າ (ໝົດ)
     Add   hidden: true,   inside its block.  /  ເພີ່ມ   hidden: true,   ໃນບລັອກ.
 
@@ -38,6 +55,7 @@ window.SHOPDATA = {
     whatsapp: "8562096634557",                    // digits only, starting with 856
     phoneDisplay: "+856 20 96 634 557",
     tiktok: "",                                   // e.g. "@yourshop"
+    sheetCsvUrl: "",                              // Google Sheet "Publish to web" CSV link (optional)
     couriers: [
       { id: "HAL", en: "HAL Express",      lo: "HAL" },
       { id: "ANS", en: "Anousith Express", lo: "ອານຸສິດ" }
@@ -49,6 +67,8 @@ window.SHOPDATA = {
       id: "swift-block-3x3",
       photo: "images/swift-block-3x3.jpg",
       price: 219000,
+      stock: 5,              // example number — change to your real stock
+      preorder: "7-15",
       faces: ["W", "R", "G"],
       en: { name: "Swift Block 3×3",
             desc: "Magnetic 3×3 that turns smoothly and easily. A great first speed cube for beginners and kids." },
@@ -59,6 +79,8 @@ window.SHOPDATA = {
       id: "gan-356-me",
       photo: "images/gan-356-me.jpg",
       price: 449000,
+      stock: 2,              // example number
+      preorder: "7-15",
       faces: ["W", "R", "B"],
       tag: "pro",
       en: { name: "GAN 356 ME 3×3",
@@ -70,6 +92,8 @@ window.SHOPDATA = {
       id: "swift-block-super-maglev",
       photo: "images/swift-block-super-maglev.jpg",
       price: null,
+      stock: 0,              // example: not in the shop yet, so it shows as pre-order
+      preorder: "7-15",
       faces: ["Y", "G", "O"],
       tag: "new",
       en: { name: "Swift Block 3×3 Super Maglev",

@@ -62,6 +62,11 @@ nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:unde
 .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .info h3{font-size:19px;font-weight:700}
 .info p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.st{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+.st.ready{background:#d4f4e1;color:#05592b}.st.pre{background:#ffe3cf;color:#8f3500}.st.out{background:#e3e6ee;color:#3d4766}
+.add:disabled{background:#8f98b3;cursor:not-allowed;filter:none}
+.lnote{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .tag{align-self:flex-start;font-size:13px;font-weight:700;background:var(--yel);color:#0d1530;padding:2px 10px;border-radius:999px}
 .buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
 .price{font-size:21px;font-weight:800}
@@ -224,7 +229,20 @@ pre{background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;
 /* Shop settings and products live in products.js — edit that file, not this one. */
 const DATA = window.SHOPDATA || {shop:{name:{en:"Shop",lo:"ຮ້ານ"},whatsapp:"",phoneDisplay:"",couriers:[]},products:[]};
 const SHOP = DATA.shop;
-const PRODUCTS = DATA.products.filter(p => p && p.id && !p.hidden).map(p => ({cat:"cubes", shape:"cube", n:3, ...p, price: typeof p.price === "number" && p.price > 0 ? p.price : null}));
+const num = v => { const n = typeof v === "number" ? v : parseInt(String(v ?? "").replace(/[^\d]/g, ""), 10); return n > 0 ? n : null; };
+const yes = v => v === true || /^(true|yes|1|x|y|ແມ່ນ)$/i.test(String(v ?? "").trim());
+const norm = p => ({cat:"cubes", shape:"cube", n:3, ...p,
+  price: num(p.price),
+  stock: p.stock === "" || p.stock == null ? null : Math.max(0, parseInt(String(p.stock).replace(/[^\d-]/g, ""), 10) || 0),
+  preorder: String(p.preorder ?? "").trim()});
+const build = list => list.filter(p => p && p.id && !yes(p.hidden)).map(norm).sort((a,b) => (status(a).k==="out") - (status(b).k==="out"));
+/* stock status: blank stock = ready (no count shown); stock above 0 = ready; 0 with pre-order days = pre-order; 0 without = sold out */
+function status(p){
+  if(p.stock == null) return {k:"ready", n:null};
+  if(p.stock > 0) return {k:"ready", n:p.stock};
+  return {k: p.preorder ? "pre" : "out"};
+}
+let PRODUCTS = build(DATA.products);
 /* ============================================================== */
 
 const T = {
@@ -234,6 +252,7 @@ const T = {
   heroText:"Magnetic 3×3 speed cubes from Swift Block and GAN, for beginners and racers. Fill your cart and send us your order on WhatsApp in under a minute.",
   heroCta:"Browse the shop", perk1:"Bank transfer or cash on delivery", perk2:"Shipped with HAL or Anousith", perk3:"Every cube checked before it ships",
   shopTitle:"Shop", search:"Search products", all:"All", cubes:"Cubes", puzzles:"Other puzzles", acc:"Accessories",
+  ready:"Ready to ship", readyN:n=>`Ready to ship · ${n} in stock`, pre:"Pre-order", preD:d=>`Pre-order · arrives in ${d} days`, out:"Sold out", split:(a,b)=>`${a} ready to ship + ${b} pre-order`, maxed:"That's all we have in stock right now", sheetFail:"",
   best:"Best seller", new:"New", pro:"Competition grade", add:"Add", ask:"Ask for price", toConfirm:"price to confirm", plusAsk:"+ items with price to confirm", noMatch:"No products match",
   howTitle:"How ordering works",
   steps:[["Fill your cart","Tap “Add” on what you like. Change quantities in the cart any time."],
@@ -260,6 +279,7 @@ const T = {
   heroText:"ຣູບິກ 3×3 ແມ່ເຫຼັກ ຈາກ Swift Block ແລະ GAN ສຳລັບມືໃໝ່ ແລະ ນັກແຂ່ງ. ເລືອກໃສ່ກະຕ່າ ແລ້ວສົ່ງອໍເດີຫາພວກເຮົາທາງ WhatsApp ພາຍໃນນາທີດຽວ.",
   heroCta:"ເບິ່ງສິນຄ້າ", perk1:"ໂອນເງິນ ຫຼື ເກັບເງິນປາຍທາງ", perk2:"ຝາກສົ່ງຜ່ານ HAL ຫຼື ອານຸສິດ", perk3:"ກວດທຸກລູກກ່ອນສົ່ງ",
   shopTitle:"ສິນຄ້າ", search:"ຄົ້ນຫາສິນຄ້າ", all:"ທັງໝົດ", cubes:"ຣູບິກ", puzzles:"ປິດສະໜາອື່ນໆ", acc:"ອຸປະກອນເສີມ",
+  ready:"ພ້ອມສົ່ງ", readyN:n=>`ພ້ອມສົ່ງ · ເຫຼືອ ${n} ລູກ`, pre:"ສັ່ງຈອງ", preD:d=>`ສັ່ງຈອງ · ໄດ້ຮັບພາຍໃນ ${d} ມື້`, out:"ໝົດແລ້ວ", split:(a,b)=>`ພ້ອມສົ່ງ ${a} + ສັ່ງຈອງ ${b}`, maxed:"ມີໃນສະຕັອກເທົ່ານີ້", sheetFail:"",
   best:"ຂາຍດີ", new:"ມາໃໝ່", pro:"ລະດັບແຂ່ງຂັນ", add:"ເພີ່ມ", ask:"ສອບຖາມລາຄາ", toConfirm:"ລໍຖ້າຢືນຢັນລາຄາ", plusAsk:"+ ສິນຄ້າທີ່ລໍຖ້າຢືນຢັນລາຄາ", noMatch:"ບໍ່ພົບສິນຄ້າ",
   howTitle:"ວິທີສັ່ງຊື້",
   steps:[["ເລືອກສິນຄ້າ","ກົດ “ເພີ່ມ” ທີ່ສິນຄ້າທີ່ມັກ. ປ່ຽນຈຳນວນໃນກະຕ່າໄດ້ຕະຫຼອດ."],
@@ -328,12 +348,16 @@ $("#logoCube").innerHTML = cube(3, ["Y","R","B"], .95);
 $("#heroArt").innerHTML = `<ellipse cx="290" cy="400" rx="190" ry="22" fill="#00000040"/><circle cx="300" cy="210" r="180" fill="#ffffff10"/>${cube(3,["Y","G","O"],70,430,290)}${cube(3,["W","B","R"],58,105,320)}${cube(3,["W","R","B"],150,280,215)}`;
 
 /* state */
-const cats = ["all", ...new Set(PRODUCTS.map(p => p.cat))];
-let cat = store.get("cs-cat","all"); if(!cats.includes(cat)) cat = "all";
+const cats = ["all","ready","pre"];
+let cat = store.get("cs-av","all"); if(!cats.includes(cat)) cat = "all";
 let q = "";
 let cart = store.get("cs-cart", {});
-for(const id in cart) if(!PRODUCTS.some(p=>p.id===id)) delete cart[id];
 const byId = id => PRODUCTS.find(p => p.id === id);
+const inCart = () => Object.keys(cart).filter(id => byId(id) && status(byId(id)).k !== "out");
+const stLabel = p => { const s = status(p); if(s.k==="ready") return s.n==null ? t("ready") : t("readyN")(s.n); if(s.k==="out") return t("out"); const d = p.preorder.match(/\d+\s*[-–]\s*\d+|\d+/); return d ? t("preD")(d[0].replace(/\s/g,"")) : t("pre"); };
+const maxQty = p => p.stock == null || p.preorder ? 99 : p.stock;
+const lineNote = (p,n) => { if(p.stock == null) return t("ready"); const r = Math.min(n, p.stock), pr = n - r; return pr && r ? t("split")(r,pr) : pr ? t("pre") : t("ready"); };
+const tagText = p => T[lang][p.tag] && typeof T[lang][p.tag] === "string" ? T[lang][p.tag] : p.tag;
 const FIELDS = ["fName","fPhone","fCourier","fProv","fBranch","fPay","fNote"];
 const draft = store.get("cs-details", {});
 let lastOrder = null;
@@ -358,31 +382,30 @@ function renderStatic(){
   if(lastOrder) showOrder();
 }
 function renderFilters(){
-  $("#filters").hidden = cats.length < 3;
   $("#filters").innerHTML = cats.map(c => `<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(t(c))}</button>`).join("");
 }
 function renderGrid(){
   const term = q.trim().toLowerCase();
-  const list = PRODUCTS.filter(p => (cat==="all"||p.cat===cat) && (!term || [pname(p),pdesc(p),p.en.name,p.lo&&p.lo.name].join(" ").toLowerCase().includes(term)));
+  const list = PRODUCTS.filter(p => (cat==="all"||status(p).k===cat) && (!term || [pname(p),pdesc(p),p.en.name,p.lo&&p.lo.name].join(" ").toLowerCase().includes(term)));
   $("#grid").innerHTML = list.length ? list.map(p => `
     <article class="card" style="--tint:${tint(p)}">
       <div class="art">${art(p)}</div>
       <div class="info">
-        ${p.tag?`<span class="tag">${esc(t(p.tag))}</span>`:""}
+        <div class="badges"><span class="st ${status(p).k}">${esc(stLabel(p))}</span>${p.tag?`<span class="tag">${esc(tagText(p))}</span>`:""}</div>
         <h3>${esc(pname(p))}</h3><p>${esc(pdesc(p))}</p>
-        <div class="buy"><span class="price${p.price==null?" ask":""}">${esc(money(p))}</span><button class="add" data-add="${esc(p.id)}" aria-label="${esc(t("add")+" "+pname(p))}">${esc(t("add"))}</button></div>
+        <div class="buy"><span class="price${p.price==null?" ask":""}">${esc(money(p))}</span><button class="add" data-add="${esc(p.id)}" aria-label="${esc(t("add")+" "+pname(p))}"${status(p).k==="out"?" disabled":""}>${esc(status(p).k==="out" ? t("out") : t("add"))}</button></div>
       </div>
     </article>`).join("") : `<div class="empty">${esc(t("noMatch"))} “${esc(q)}”</div>`;
 }
-const subtotal = () => Object.entries(cart).reduce((s,[id,n]) => s + (byId(id).price||0)*n, 0);
+const subtotal = () => inCart().reduce((s,id) => s + (byId(id).price||0)*cart[id], 0);
 function renderCart(){
   store.set("cs-cart", cart);
-  const ids = Object.keys(cart);
+  const ids = inCart();
   $("#count").textContent = ids.reduce((s,id)=>s+cart[id],0);
   $("#lines").innerHTML = ids.length ? ids.map(id => { const p = byId(id); return `
     <div class="line" style="--tint:${tint(p)}">
       <div class="mini">${art(p)}</div>
-      <div><h4>${esc(pname(p))}</h4><div class="qty"><button data-dec="${esc(id)}" aria-label="−">−</button><span>${cart[id]}</span><button data-inc="${esc(id)}" aria-label="+">+</button></div></div>
+      <div><h4>${esc(pname(p))}</h4><span class="lnote">${esc(lineNote(p,cart[id]))}</span><div class="qty"><button data-dec="${esc(id)}" aria-label="−">−</button><span>${cart[id]}</span><button data-inc="${esc(id)}" aria-label="+">+</button></div></div>
       <b>${esc(money(p,cart[id]))}</b>
     </div>`}).join("") : `<div class="empty">${esc(t("empty"))}</div>`;
   const s = subtotal();
@@ -399,10 +422,10 @@ function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add(
 $("#lang").addEventListener("click", () => { lang = lang==="lo" ? "en" : "lo"; store.set("cs-lang", lang); renderAll(); });
 $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if(!b) return; cat = b.dataset.cat; store.set("cs-cat",cat); renderFilters(); renderGrid(); });
 $("#q").addEventListener("input", e => { q = e.target.value; renderGrid(); });
-$("#grid").addEventListener("click", e => { const b = e.target.closest("[data-add]"); if(!b) return; const id=b.dataset.add; cart[id]=(cart[id]||0)+1; renderCart(); toast(t("added")(pname(byId(id)))); });
+$("#grid").addEventListener("click", e => { const b = e.target.closest("[data-add]"); if(!b) return; const id=b.dataset.add; if((cart[id]||0) >= maxQty(byId(id))) return toast(t("maxed")); cart[id]=(cart[id]||0)+1; renderCart(); toast(t("added")(pname(byId(id)))); });
 $("#lines").addEventListener("click", e => {
   const inc=e.target.closest("[data-inc]"), dec=e.target.closest("[data-dec]");
-  if(inc) cart[inc.dataset.inc]++;
+  if(inc){ const id = inc.dataset.inc; if(cart[id] >= maxQty(byId(id))) toast(t("maxed")); else cart[id]++; }
   if(dec){ const id=dec.dataset.dec; if(--cart[id]<=0) delete cart[id]; }
   renderCart();
 });
@@ -429,7 +452,7 @@ function orderText(o){
     `${m.order} ${o.id} — ${SHOP.name[lang]}`,
     `${m.date}: ${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
     ``,
-    ...o.items.map(([id,n]) => `• ${n} × ${pname(byId(id))} — ${byId(id).price==null ? t("toConfirm") : fmt(byId(id).price*n)}`),
+    ...o.items.map(([id,n]) => `• ${n} × ${pname(byId(id))} — ${byId(id).price==null ? t("toConfirm") : fmt(byId(id).price*n)} (${lineNote(byId(id),n)})`),
     ``,
     `${m.sub}: ${fmt(o.sub)}`, m.ship, `${m.total}: ${fmt(o.sub)}${o.items.some(([id])=>byId(id).price==null) ? " " + t("plusAsk") : ""}`,
     ``,
@@ -453,7 +476,7 @@ $("#form").addEventListener("submit", e => {
   const miss = [!v.fName&&t("nName"), !v.fPhone&&t("nPhone"), v.fProv===""&&t("nProv")].filter(Boolean);
   if(miss.length){ $("#err").textContent = t("need") + miss.join(", "); return; }
   const d = new Date(), pad = x => String(x).padStart(2,"0");
-  lastOrder = { id:`CS${d.getFullYear()%100}${pad(d.getMonth()+1)}${pad(d.getDate())}-${Math.floor(Math.random()*9000)+1000}`, date:d, items:Object.entries(cart), sub:subtotal(), v };
+  lastOrder = { id:`CS${d.getFullYear()%100}${pad(d.getMonth()+1)}${pad(d.getDate())}-${Math.floor(Math.random()*9000)+1000}`, date:d, items:inCart().map(id => [id, cart[id]]), sub:subtotal(), v };
   showOrder();
   $("#newOrder").hidden = true;
   $("#form").hidden = true; $("#done").hidden = false; $("#mTitle").textContent = t("sendTitle");
@@ -466,7 +489,46 @@ $("#copyOrder").addEventListener("click", async () => {
 });
 $("#newOrder").addEventListener("click", () => { cart = {}; lastOrder = null; renderCart(); openModal(false); toast(t("thanks")); });
 
+/* Optional: live prices and stock from a published Google Sheet (see products.js) */
+function parseCSV(text){
+  const rows = []; let row = [], f = "", qt = false;
+  for(let i = 0; i < text.length; i++){
+    const c = text[i];
+    if(qt){ if(c === '"'){ if(text[i+1] === '"'){ f += '"'; i++; } else qt = false; } else f += c; }
+    else if(c === '"') qt = true;
+    else if(c === ","){ row.push(f); f = ""; }
+    else if(c === "\n" || c === "\r"){ if(c === "\r" && text[i+1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if(f !== "" || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim() !== ""));
+}
+async function loadSheet(){
+  if(!SHOP.sheetCsvUrl) return;
+  try{
+    const res = await fetch(SHOP.sheetCsvUrl, {cache:"no-store"});
+    if(!res.ok) throw new Error(res.status);
+    const [head, ...rows] = parseCSV(await res.text());
+    const H = head.map(h => h.trim().toLowerCase());
+    const has = k => H.includes(k);
+    const list = DATA.products.map(p => ({...p, en:{...p.en}, lo:{...p.lo}}));
+    for(const r of rows){
+      const v = Object.fromEntries(H.map((h,i) => [h, (r[i] ?? "").trim()]));
+      if(!v.id) continue;
+      let p = list.find(x => x.id === v.id);
+      if(!p){ p = {id:v.id, en:{name:v.id, desc:""}, lo:{name:v.id, desc:""}}; list.push(p); }
+      for(const k of ["price","stock","preorder","hidden"]) if(has(k)) p[k] = v[k];
+      for(const k of ["tag","photo"]) if(v[k]) p[k] = v[k];
+      if(v.name_en) p.en.name = v.name_en; if(v.desc_en) p.en.desc = v.desc_en;
+      if(v.name_lo) p.lo.name = v.name_lo; if(v.desc_lo) p.lo.desc = v.desc_lo;
+    }
+    PRODUCTS = build(list);
+    renderAll();
+  }catch(err){ console.warn("Could not load the stock sheet, using products.js", err); }
+}
+
 renderAll();
+loadSheet();
 }
 </script>
 </body>
