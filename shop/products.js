@@ -1,0 +1,78 @@
+/*
+  ============================================================
+  SHOP SETTINGS AND PRODUCTS — this is the only file you need to edit.
+  ຕັ້ງຄ່າຮ້ານ ແລະ ລາຍການສິນຄ້າ — ແກ້ໄຂແຕ່ໄຟລ໌ນີ້ໄຟລ໌ດຽວ.
+  ============================================================
+
+  HOW TO CHANGE A PRICE / ວິທີປ່ຽນລາຄາ
+    Find the product below and change the number after  price:
+    ຊອກຫາສິນຄ້າຂ້າງລຸ່ມ ແລ້ວປ່ຽນຕົວເລກຫຼັງ  price:
+
+      price: 219000,    ← write the number only, no commas, no ₭
+                          ຂຽນແຕ່ຕົວເລກ ບໍ່ຕ້ອງໃສ່ຈຸດ ຫຼື ₭
+      price: null,      ← price not decided yet: the site shows "Ask for price"
+                          ຍັງບໍ່ມີລາຄາ: ໜ້າເວັບຈະສະແດງ "ສອບຖາມລາຄາ"
+
+  HOW TO ADD A PRODUCT / ວິທີເພີ່ມສິນຄ້າ
+    Copy one whole product block, from {  to  },  and paste it below the last one.
+    Give it a new id (letters, numbers and - only) and change the text.
+    ສຳເນົາທັງບລັອກ ຕັ້ງແຕ່ {  ຫາ  },  ແລ້ວວາງຕໍ່ທ້າຍ. ຕັ້ງ id ໃໝ່ ແລະ ປ່ຽນຂໍ້ຄວາມ.
+
+  HOW TO HIDE A PRODUCT (sold out) / ວິທີເຊື່ອງສິນຄ້າ (ໝົດ)
+    Add   hidden: true,   inside its block.  /  ເພີ່ມ   hidden: true,   ໃນບລັອກ.
+
+  PHOTO (optional) / ຮູບ (ບໍ່ບັງຄັບ)
+    Upload a photo into the  shop/images  folder, then add for example
+      photo: "images/swift-block.jpg",
+    Without a photo the site shows a drawn cube in the colours under  faces:
+    ( W white, Y yellow, R red, O orange, B blue, G green )
+
+  Keep the quotes "  " and the commas ,  as they are.
+  ຮັກສາເຄື່ອງໝາຍ "  " ແລະ ,  ໄວ້ຄືເກົ່າ.
+*/
+
+window.SHOPDATA = {
+
+  shop: {
+    name: { en: "Cube Shop", lo: "ຮ້ານຣູບິກ" },   // change when the shop has a name
+    whatsapp: "8562096634557",                    // digits only, starting with 856
+    phoneDisplay: "+856 20 96 634 557",
+    tiktok: "",                                   // e.g. "@yourshop"
+    couriers: [
+      { id: "HAL", en: "HAL Express",      lo: "HAL" },
+      { id: "ANS", en: "Anousith Express", lo: "ອານຸສິດ" }
+    ]
+  },
+
+  products: [
+    {
+      id: "swift-block-3x3",
+      price: 219000,
+      faces: ["W", "R", "G"],
+      en: { name: "Swift Block 3×3",
+            desc: "Magnetic 3×3 that turns smoothly and easily. A great first speed cube for beginners and kids." },
+      lo: { name: "Swift Block 3×3",
+            desc: "ຣູບິກ 3×3 ແມ່ເຫຼັກ ໝຸນລື່ນ ແລະ ງ່າຍ. ເໝາະເປັນຣູບິກສະປີດລູກທຳອິດ ສຳລັບມືໃໝ່ ແລະ ເດັກນ້ອຍ." }
+    },
+    {
+      id: "gan-356-me",
+      price: 449000,
+      faces: ["W", "R", "B"],
+      tag: "pro",
+      en: { name: "GAN 356 ME 3×3",
+            desc: "Magnetic competition-grade speed cube from GAN. Fast, stable and built for racing." },
+      lo: { name: "GAN 356 ME 3×3",
+            desc: "ຣູບິກສະປີດແມ່ເຫຼັກ ລະດັບແຂ່ງຂັນ ຈາກ GAN. ໄວ ໝັ້ນຄົງ ເໝາະສຳລັບການແຂ່ງ." }
+    },
+    {
+      id: "swift-block-super-maglev",
+      price: null,
+      faces: ["Y", "G", "O"],
+      tag: "new",
+      en: { name: "Swift Block 3×3 Super Maglev",
+            desc: "Magnetic levitation (maglev) speed cube for an extra-light, smooth racing feel." },
+      lo: { name: "Swift Block 3×3 Super Maglev",
+            desc: "ຣູບິກສະປີດລະບົບແມ່ເຫຼັກລອຍ (Maglev) ໝຸນເບົາ ແລະ ລື່ນເປັນພິເສດ ສຳລັບການແຂ່ງ." }
+    }
+  ]
+};
