@@ -57,7 +57,7 @@ nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:unde
 .card{display:flex;flex-direction:column;background:var(--soft);border-radius:18px;overflow:hidden}
 .art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--tint)}
 .art svg{width:62%;height:auto}
-.art img{width:100%;height:100%;object-fit:cover}.mini img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.art.pic{aspect-ratio:4/5}.art img{width:100%;height:100%;object-fit:cover}.mini img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 .price.ask{font-size:17px;color:light-dark(#0046ad,#ffd500)}
 .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .info h3{font-size:19px;font-weight:700}
@@ -389,7 +389,7 @@ function renderGrid(){
   const list = PRODUCTS.filter(p => (cat==="all"||status(p).k===cat) && (!term || [pname(p),pdesc(p),p.en.name,p.lo&&p.lo.name].join(" ").toLowerCase().includes(term)));
   $("#grid").innerHTML = list.length ? list.map(p => `
     <article class="card" style="--tint:${tint(p)}">
-      <div class="art">${art(p)}</div>
+      <div class="art${p.photo?" pic":""}">${art(p)}</div>
       <div class="info">
         <div class="badges"><span class="st ${status(p).k}">${esc(stLabel(p))}</span>${p.tag?`<span class="tag">${esc(tagText(p))}</span>`:""}</div>
         <h3>${esc(pname(p))}</h3><p>${esc(pdesc(p))}</p>

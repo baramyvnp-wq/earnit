@@ -65,7 +65,7 @@ window.SHOPDATA = {
   products: [
     {
       id: "swift-block-3x3",
-      photo: "images/swift-block-3x3.jpg",
+      photo: "images/swift-block-3x3-v2.jpg",
       price: 219000,
       stock: 0,              // in transit from China (see the Website tab in the Google Sheet)
       preorder: "7-15",
@@ -77,7 +77,7 @@ window.SHOPDATA = {
     },
     {
       id: "gan-356-me",
-      photo: "images/gan-356-me.jpg",
+      photo: "images/gan-356-me-v2.jpg",
       price: 449000,
       stock: 0,              // in transit from China
       preorder: "7-15",
@@ -90,7 +90,7 @@ window.SHOPDATA = {
     },
     {
       id: "swift-block-super-maglev",
-      photo: "images/swift-block-super-maglev.jpg",
+      photo: "images/swift-block-super-maglev-v2.jpg",
       price: null,
       stock: 0,              // ordered, not arrived yet
       preorder: "7-15",
