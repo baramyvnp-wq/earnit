@@ -1,0 +1,20 @@
+BANG FAI!  prototype 0.1
+
+Carry the rocket to the launch tower, light it, and beat the rival village.
+Bumps and rough handling heat it up. At 100 heat it goes off early, with you on it.
+
+  Move            W A S D        Left stick
+  Look            Mouse          Right stick
+  Hold rocket     Left mouse/E   Right trigger   (hold it down, release to let go)
+  Jump            Space          A
+  Use             F/right mouse  X               (fill bucket, throw water, torch, light fuse)
+  Talk            V              Left shoulder   (online only)
+  Shout "hey!"    Q              Y
+  Menu            Esc            Start
+
+Playing with friends
+  Same Wi-Fi: one person clicks "Host a game" and reads out the address shown. The others type it and click Join.
+  Over the internet: the host must forward UDP port 24565, or everyone joins the same VPN
+  (Tailscale, ZeroTier and similar). Steam invites will replace this.
+
+Windows may warn that the publisher is unknown, because this test build is not signed.

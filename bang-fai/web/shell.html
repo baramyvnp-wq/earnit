@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bang Fai</title>
+<meta name="claude:search" content="Bang Fai is a playable 3D co-op party game preview. A team of four villagers, three of them bots, carries a giant festival rocket through a Lao village to a launch tower without bumping it. Bright low-poly look, with keyboard and mouse, gamepad or touch controls. Physics comedy, rocket festival, friendslop, carry game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2a1a35;color:#fbeed3;overflow:hidden;overscroll-behavior:none;font:600 17px/1.4 "Trebuchet MS",system-ui,sans-serif}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;outline:none;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px;background:#2a1a35}
+#load h1{margin:0;font:900 clamp(40px,12vw,76px)/1 "Arial Black",Impact,sans-serif;color:#ffd23f}
+#load p{margin:0;max-width:34ch}
+.fuse{width:min(320px,76vw);height:22px;border-radius:11px;background:#5a4766;overflow:hidden}
+.fuse i{display:block;height:100%;width:2%;border-radius:11px;background:#e8432e}
+#err{color:#ffb9a8}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This game needs a browser with WebGL 2.</canvas>
+<div id="load"><h1>BANG FAI!</h1><p id="msg">Packing the powder...</p><div class="fuse"><i id="bar"></i></div><p id="err"></p></div>
+<script src="$GODOT_URL"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const config = $GODOT_CONFIG;
+// The engine and game data ship gzipped. Hand them to the loader as if they were the plain files.
+const packed = {".wasm": ["engine.bin", "application/wasm"], ".pck": ["game.bin", "application/octet-stream"]};
+const real = window.fetch.bind(window);
+let got = 0, total = $PACKED_BYTES;
+window.fetch = async (req, opt) => {
+  const url = String(req && req.url || req), ext = Object.keys(packed).find(e => url.split("?")[0].endsWith(e));
+  if (!ext) return real(req, opt);
+  const res = await real(packed[ext][0]);
+  if (!res.ok) throw new Error("Could not download " + packed[ext][0] + " (" + res.status + ")");
+  const count = new TransformStream({transform(c, k) { got += c.byteLength; $("bar").style.width = Math.min(100, 100 * got / total) + "%"; if (got >= total) $("msg").textContent = "Lighting the fuse..."; k.enqueue(c); }});
+  return new Response(res.body.pipeThrough(count).pipeThrough(new DecompressionStream("gzip")), {headers: {"Content-Type": packed[ext][1]}});
+};
+const fail = e => { $("msg").textContent = "The game could not start in this browser."; $("err").textContent = String(e && e.message || e); };
+const missing = Engine.getMissingFeatures({threads: false}).filter(f => !/isolat|secure/i.test(f));
+if (missing.length) fail(missing.join(" "));
+else new Engine(config).startGame({}).then(() => { $("load").remove(); $("canvas").focus(); }, fail);
+}
+</script>
+</body>
+</html>
