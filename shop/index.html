@@ -110,6 +110,7 @@ html{scroll-padding-top:72px}
 .contact .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
 .contact h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
 .contact dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.payby{display:grid;gap:4px;padding:10px 14px;border-radius:12px;background:var(--soft)}
 .contact dt{color:var(--mute)}.contact dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 footer{background:#0d1530;color:#c9d2ee;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
@@ -297,7 +298,7 @@ html[data-vt=prev]::view-transition-new(poster),html[data-vt=prev]::view-transit
         <label><span data-t="fProv"></span><select id="fProv"></select></label>
       </div>
       <label><span data-t="fBranch"></span><input id="fBranch"><span class="hint" data-t="fBranchHint"></span></label>
-      <label><span data-t="fPay"></span><select id="fPay"></select></label>
+      <div class="payby"><span data-t="fPay"></span><b data-t="payBy"></b></div>
       <label><span data-t="fNote"></span><input id="fNote"></label>
       <div class="err" id="err" role="alert"></div>
       <button class="go" type="submit" data-t="place"></button>
@@ -344,7 +345,7 @@ const T = {
   navShop:"Shop", navHow:"How to order", navContact:"Contact", cart:"Cart",
   heroTitle:"Speed cubes, delivered across Laos",
   heroText:"Magnetic 3×3 speed cubes from Swift Block and GAN, for beginners and racers. Fill your cart and send us your order on WhatsApp in under a minute.",
-  heroCta:"Browse the shop", perk1:"Bank transfer or cash on delivery", perk2:"Shipped with HAL or Anousith", perk3:"Every cube checked before it ships",
+  heroCta:"Browse the shop", perk1:"Pay by bank transfer or QR", perk2:"Shipped with HAL or Anousith", perk3:"Every cube checked before it ships",
   shopTitle:"Shop", search:"Search products", all:"All", cubes:"Cubes", puzzles:"Other puzzles", acc:"Accessories",
   ready:"Ready to ship", readyN:n=>`Ready to ship · ${n} in stock`, pre:"Pre-order", preD:d=>`Pre-order · ${d} days`, out:"Sold out", split:(a,b)=>`${a} ready to ship + ${b} pre-order`, maxed:"That's all we have in stock right now", sheetFail:"",
   best:"Best seller", new:"New", pro:"Competition grade", add:"Add", ask:"Ask for price", toConfirm:"price to confirm", plusAsk:"+ items with price to confirm", noMatch:"No products match",
@@ -359,7 +360,7 @@ const T = {
   empty:"Your cart is empty.",
   details:"Your details", fName:"Full name", fPhone:"Phone / WhatsApp", fCourier:"Courier", notSure:"Not sure — please advise",
   fProv:"Province", choose:"Choose…", fBranch:"Branch or village & district to collect from", fBranchHint:"Not sure? Leave it blank and we'll ask you on WhatsApp.",
-  fPay:"Payment", pays:["Bank transfer / BCEL One QR","Cash on delivery (COD)"], fNote:"Notes (optional)",
+  fPay:"Payment", payBy:"Bank transfer / BCEL One QR", fNote:"Notes (optional)",
   place:"Place order", need:"Please fill in: ", nName:"name", nPhone:"phone", nProv:"province",
   sendTitle:"Send your order", doneText:"Almost done: your order hasn't reached us yet. Tap the green button to open WhatsApp with your order already written, then press send in WhatsApp. We'll reply to confirm.",
   sendWa:"Send order on WhatsApp", copy:"Copy order", finish:"I've sent it — finish",
@@ -371,7 +372,7 @@ const T = {
   navShop:"ສິນຄ້າ", navHow:"ວິທີສັ່ງຊື້", navContact:"ຕິດຕໍ່", cart:"ກະຕ່າ",
   heroTitle:"ຣູບິກສະປີດ ສົ່ງເຖິງທ່ານທົ່ວລາວ",
   heroText:"ຣູບິກ 3×3 ແມ່ເຫຼັກ ຈາກ Swift Block ແລະ GAN ສຳລັບມືໃໝ່ ແລະ ນັກແຂ່ງ. ເລືອກໃສ່ກະຕ່າ ແລ້ວສົ່ງອໍເດີຫາພວກເຮົາທາງ WhatsApp ພາຍໃນນາທີດຽວ.",
-  heroCta:"ເບິ່ງສິນຄ້າ", perk1:"ໂອນເງິນ ຫຼື ເກັບເງິນປາຍທາງ", perk2:"ຝາກສົ່ງຜ່ານ HAL ຫຼື ອານຸສິດ", perk3:"ກວດທຸກລູກກ່ອນສົ່ງ",
+  heroCta:"ເບິ່ງສິນຄ້າ", perk1:"ໂອນເງິນ ຫຼື ສະແກນ QR", perk2:"ຝາກສົ່ງຜ່ານ HAL ຫຼື ອານຸສິດ", perk3:"ກວດທຸກລູກກ່ອນສົ່ງ",
   shopTitle:"ສິນຄ້າ", search:"ຄົ້ນຫາສິນຄ້າ", all:"ທັງໝົດ", cubes:"ຣູບິກ", puzzles:"ປິດສະໜາອື່ນໆ", acc:"ອຸປະກອນເສີມ",
   ready:"ພ້ອມສົ່ງ", readyN:n=>`ພ້ອມສົ່ງ · ເຫຼືອ ${n} ລູກ`, pre:"ສັ່ງຈອງ", preD:d=>`ສັ່ງຈອງ · ${d} ມື້`, out:"ໝົດແລ້ວ", split:(a,b)=>`ພ້ອມສົ່ງ ${a} + ສັ່ງຈອງ ${b}`, maxed:"ມີໃນສະຕັອກເທົ່ານີ້", sheetFail:"",
   best:"ຂາຍດີ", new:"ມາໃໝ່", pro:"ລະດັບແຂ່ງຂັນ", add:"ເພີ່ມ", see:"ເບິ່ງສິນຄ້ານີ້", addCart:"ເພີ່ມໃສ່ກະຕ່າ", prev:"ກ່ອນໜ້າ", next:"ຕໍ່ໄປ", close:"ປິດ", ask:"ສອບຖາມລາຄາ", toConfirm:"ລໍຖ້າຢືນຢັນລາຄາ", plusAsk:"+ ສິນຄ້າທີ່ລໍຖ້າຢືນຢັນລາຄາ", noMatch:"ບໍ່ພົບສິນຄ້າ",
@@ -386,7 +387,7 @@ const T = {
   empty:"ກະຕ່າຍັງຫວ່າງຢູ່.",
   details:"ຂໍ້ມູນຂອງທ່ານ", fName:"ຊື່ ແລະ ນາມສະກຸນ", fPhone:"ເບີໂທ / WhatsApp", fCourier:"ບໍລິສັດຂົນສົ່ງ", notSure:"ບໍ່ແນ່ໃຈ — ຊ່ວຍແນະນຳ",
   fProv:"ແຂວງ", choose:"ເລືອກ…", fBranch:"ສາຂາ ຫຼື ບ້ານ, ເມືອງ ທີ່ສະດວກຮັບເຄື່ອງ", fBranchHint:"ບໍ່ແນ່ໃຈ? ປະວ່າງໄວ້ ພວກເຮົາຈະຖາມທາງ WhatsApp.",
-  fPay:"ການຊຳລະເງິນ", pays:["ໂອນເງິນ / BCEL One QR","ເກັບເງິນປາຍທາງ (COD)"], fNote:"ໝາຍເຫດ (ບໍ່ບັງຄັບ)",
+  fPay:"ການຊຳລະເງິນ", payBy:"ໂອນເງິນ / BCEL One QR", fNote:"ໝາຍເຫດ (ບໍ່ບັງຄັບ)",
   place:"ຢືນຢັນອໍເດີ", need:"ກະລຸນາໃສ່: ", nName:"ຊື່", nPhone:"ເບີໂທ", nProv:"ແຂວງ",
   sendTitle:"ສົ່ງອໍເດີ", doneText:"ເກືອບແລ້ວ: ອໍເດີຍັງບໍ່ທັນເຖິງພວກເຮົາ. ກົດປຸ່ມສີຂຽວ ເພື່ອເປີດ WhatsApp ທີ່ມີຂໍ້ຄວາມອໍເດີຂຽນໄວ້ແລ້ວ ຈາກນັ້ນກົດສົ່ງໃນ WhatsApp. ພວກເຮົາຈະຕອບກັບເພື່ອຢືນຢັນ.",
   sendWa:"ສົ່ງອໍເດີທາງ WhatsApp", copy:"ສຳເນົາອໍເດີ", finish:"ສົ່ງແລ້ວ — ສຳເລັດ",
@@ -452,7 +453,7 @@ const stLabel = p => { const s = status(p); if(s.k==="ready") return s.n==null ?
 const maxQty = p => p.stock == null || p.preorder ? 99 : p.stock;
 const lineNote = (p,n) => { if(p.stock == null) return t("ready"); const r = Math.min(n, p.stock), pr = n - r; return pr && r ? t("split")(r,pr) : pr ? t("pre") : t("ready"); };
 const tagText = p => T[lang][p.tag] && typeof T[lang][p.tag] === "string" ? T[lang][p.tag] : p.tag;
-const FIELDS = ["fName","fPhone","fCourier","fProv","fBranch","fPay","fNote"];
+const FIELDS = ["fName","fPhone","fCourier","fProv","fBranch","fNote"];
 const draft = store.get("cs-details", {});
 let lastOrder = null;
 
@@ -466,11 +467,10 @@ function renderStatic(){
   $("#q").placeholder = t("search"); $("#q").setAttribute("aria-label", t("search"));
   $("#steps").innerHTML = t("steps").map(([h,p],i) => `<div><b>${i+1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
   $("#contactList").innerHTML = [["WhatsApp", SHOP.phoneDisplay], SHOP.tiktok && ["TikTok", SHOP.tiktok], [t("delivery"), SHOP.couriers.map(c=>c[lang]).join(", ")]]
-    .filter(Boolean).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+    .filter(Boolean).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${k==="TikTok" ? `<a href="https://www.tiktok.com/@${encodeURIComponent(String(v).replace(/^@/,""))}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd>`).join("");
   const keep = Object.fromEntries(FIELDS.map(f => [f, $("#"+f).value]));
   $("#fCourier").innerHTML = SHOP.couriers.map(c => `<option value="${esc(c.id)}">${esc(c[lang])}</option>`).join("") + `<option value="ask">${esc(t("notSure"))}</option>`;
   $("#fProv").innerHTML = `<option value="">${esc(t("choose"))}</option>` + PROVINCES.map((p,i) => `<option value="${i}">${esc(lang==="lo"?p[1]:p[0])}</option>`).join("");
-  $("#fPay").innerHTML = t("pays").map((p,i) => `<option value="${i}">${esc(p)}</option>`).join("");
   FIELDS.forEach(f => { const v = keep[f] || draft[f]; if(v != null && v !== "") $("#"+f).value = v; });
   $("#mTitle").textContent = $("#done").hidden ? t("details") : t("sendTitle");
   if(lastOrder) showOrder();
@@ -561,7 +561,7 @@ function orderText(o){
     `${m.name}: ${o.v.fName}`, `${m.phone}: ${o.v.fPhone}`,
     `${m.courier}: ${courier}`, `${m.prov}: ${prov ? (lang==="lo"?prov[1]:prov[0]) : ""}`,
     `${m.branch}: ${o.v.fBranch || m.ask}`,
-    `${m.pay}: ${t("pays")[o.v.fPay] || ""}`,
+    `${m.pay}: ${t("payBy")}`,
     ...(o.v.fNote ? [`${m.note}: ${o.v.fNote}`] : [])
   ].join("\n");
 }

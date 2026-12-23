@@ -54,7 +54,7 @@ window.SHOPDATA = {
     name: { en: "Not_mejame", lo: "Not_mejame" },
     whatsapp: "8562096634557",                    // digits only, starting with 856
     phoneDisplay: "+856 20 96 634 557",
-    tiktok: "",                                   // e.g. "@yourshop"
+    tiktok: "@not_mejame",
     sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTWRdLSP26a4JNc5UdzLmFEctf9T3sX70deCBiQppqL2nNW5WujOTqmrPy1nwmPaYD_BmnVaaN0KrTk/pub?gid=443625712&single=true&output=csv",                              // Google Sheet "Publish to web" CSV link (optional)
     couriers: [
       { id: "HAL", en: "HAL Express",      lo: "HAL" },
