@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not_mejame | Speedcube Store Laos</title>
-<link rel="icon" href="images/logo.png">
+<link rel="icon" href="images/logo-v2.png">
 <meta property="og:title" content="Not_mejame | Speedcube Store Laos">
 <meta property="og:description" content="ຣູບິກສະປີດ ສົ່ງທົ່ວລາວ">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://baramyvnp-wq.github.io/earnit/shop/">
-<meta property="og:image" content="https://baramyvnp-wq.github.io/earnit/shop/images/share.jpg">
+<meta property="og:image" content="https://baramyvnp-wq.github.io/earnit/shop/images/share-v2.jpg">
 <meta name="claude:search" content="An online shop for magnetic 3×3 speed cubes such as Swift Block and GAN, in Lao and English with prices in Lao kip. Customers browse products by category, add them to a cart, choose a courier branch for delivery and send the order to the shop on WhatsApp. Bright cube-blue storefront with drawn isometric cubes, like a small e-commerce store.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+Lao:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1224);--ink:light-dark(#0d1530,#eef2ff);--soft:light-dark(#f2f5fc,#141d36);--line:light-dark(#dfe5f2,#26314f);--mute:light-dark(#4a5578,#a9b3d1);
---blue:#0046ad;--deep:#030726;--yel:#ffd500;--red:#c41e3a;--grn:#009b48;--org:#ff5800}
+--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#0d1530,#eef2ff);--soft:light-dark(#f2f5fc,#1b1b1f);--line:light-dark(#dfe5f2,#38383f);--mute:light-dark(#4a5578,#b6b6c0);
+--blue:#0046ad;--deep:#050505;--yel:#ffd500;--red:#c41e3a;--grn:#009b48;--org:#ff5800}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -33,7 +33,7 @@ button{cursor:pointer}
 /* nav */
 header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
 header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo img{width:36px;height:36px;border-radius:50%}
+.logo img{width:46px;height:46px;margin-block:-1px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none}
 nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
 nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
@@ -55,7 +55,7 @@ nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:unde
 .perks{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;grid-column:1/-1}
 .perks span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--yel);margin-right:8px}
 @media(max-width:760px){.intro{grid-template-columns:1fr;gap:12px;padding-top:14px}.cta{justify-self:start}}
-@media(max-width:600px){header{padding-block:8px}header nav,.intro p{display:none}header .wrap{flex-wrap:nowrap;gap:8px}.logo{font-size:18px;gap:8px;margin-right:auto}.lang,.cartbtn{padding:0 12px;white-space:nowrap}.intro .cta{justify-self:stretch;justify-content:center}.perks{font-size:14px;gap:4px 16px}}
+@media(max-width:600px){header{padding-block:8px}header nav,.intro p{display:none}header .wrap{flex-wrap:nowrap;gap:8px}.logo{font-size:17px;gap:4px;margin-right:auto}.lang,.cartbtn{padding:0 12px;white-space:nowrap}.intro .cta{justify-self:stretch;justify-content:center}.perks{font-size:14px;gap:4px 16px}}
 
 /* shop */
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:22px}
@@ -170,7 +170,7 @@ pre{background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;
 .fly{position:fixed;z-index:90;border-radius:14px;object-fit:cover;pointer-events:none;margin:0}
 
 /* scroll showcase, computers only */
-.show{display:none;background:#030617;color:#fff;position:relative}
+.show{display:none;background:#070707;color:#fff;position:relative}
 .stage{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
 .pan{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4vw;padding:0 5vw;opacity:0;visibility:hidden}
 .pan::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 60%,var(--glow),#0000 75%);opacity:.38}
@@ -185,7 +185,7 @@ pre{background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;
 @media(min-width:901px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.show{display:block}}
 
 /* product page */
-.pv{position:fixed;inset:var(--hh,60px) 0 0;z-index:15;overflow:auto;overscroll-behavior:contain;background:#030617;color:#fff;transition:--glow .5s}
+.pv{position:fixed;inset:var(--hh,60px) 0 0;z-index:15;overflow:auto;overscroll-behavior:contain;background:#070707;color:#fff;transition:--glow .5s}
 .pv::before{content:"";position:fixed;inset:var(--hh,60px) 0 0;background:radial-gradient(70% 60% at 35% 55%,var(--glow),#0000 75%);opacity:.42;pointer-events:none}
 .pin{position:relative;min-height:100%;max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;touch-action:pan-y}
 .pin>.art{background:none;aspect-ratio:4/5;height:min(calc(100vh - 130px),780px);max-width:46vw;border-radius:22px;overflow:hidden;view-transition-name:poster}
@@ -196,7 +196,7 @@ pre{background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;
 .ptx .price{font-size:clamp(28px,3vw,40px)}.ptx .price.ask{color:#ffd500}
 .ptx .add{min-height:54px;padding:0 34px;font-size:18px;background:var(--yel);color:#0d1530}.ptx .add:disabled{background:#8f98b3}
 .pnav{display:flex;gap:10px;align-items:center;margin-top:6px}
-.pnav button,.pclose{min-width:48px;height:48px;border-radius:99px;border:2px solid #ffffff70;background:#03061780;color:#fff;font-size:20px;line-height:1}
+.pnav button,.pclose{min-width:48px;height:48px;border-radius:99px;border:2px solid #ffffff70;background:#07070780;color:#fff;font-size:20px;line-height:1}
 .pnav span{font-size:15px;padding:0 6px;font-variant-numeric:tabular-nums}
 .pclose{position:absolute;right:max(5vw,16px);top:16px;z-index:2}
 @media(max-width:760px){
@@ -225,7 +225,7 @@ html[data-vt=prev]::view-transition-new(poster),html[data-vt=prev]::view-transit
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top"><img src="images/logo.png" width="36" height="36" alt=""><span id="shopName"></span></a>
+    <a class="logo" href="#top"><img src="images/logo-v2.png" width="46" height="46" alt=""><span id="shopName"></span></a>
     <nav><a href="#shop" data-t="navShop"></a><a href="#how" data-t="navHow"></a><a href="#contact" data-t="navContact"></a></nav>
     <button class="lang" id="lang" aria-label="Switch language / ປ່ຽນພາສາ"></button>
     <button class="cartbtn" id="openCart"><span data-t="cart"></span> <b id="count">0</b></button>
@@ -234,8 +234,8 @@ html[data-vt=prev]::view-transition-new(poster),html[data-vt=prev]::view-transit
 
 <section class="hero" id="top">
   <picture class="cover">
-    <source media="(max-width:600px)" srcset="images/cover-phone.jpg" width="1080" height="1230">
-    <img src="images/cover-wide.jpg" width="1920" height="640" alt="Not_mejame, speedcube store, Laos">
+    <source media="(max-width:600px)" srcset="images/cover-phone-v2.jpg" width="1080" height="1262">
+    <img src="images/cover-wide-v2.jpg" width="1920" height="640" alt="Not_mejame, speedcube store, Laos">
   </picture>
   <div class="introbox"><div class="wrap intro">
     <div><h1 data-t="heroTitle"></h1><p data-t="heroText"></p></div>
