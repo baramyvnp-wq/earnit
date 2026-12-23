@@ -40,20 +40,179 @@ func _ready() -> void:
 	if args.has("host"):
 		Net.my_name = "HostA"
 		print("HOST ", Net.host())
-		game.hud.show_menu()
+		game.hud.show_room()
 	elif args.has("join"):
 		Net.my_name = "ClientB"
 		Net.join(args.join)
+	if args.has("flow"):
+		_flow()
+	if args.has("stars"):                   # pretend this many story stars were won
+		for i in 5:
+			game.hud.cfg.set_value("story", str(i), clampi(int(args.stars) - i * 3, 0, 3))
+	if args.has("page"):
+		game.hud.show_guide()
+		game.hud.book.page = int(args.page)
+		game.hud.book.fill()
+	match args.get("screen", ""):
+		"room": game.hud.show_room()
+		"rooms": game.hud.show_rooms()
+		"story": Net.room.mode = 0
+		"pause": game.hud.toggle_pause()
 	if args.has("auto"):
 		game.auto_me = true
 		game.auto_lead = not args.has("follow")
 		game.sloppy = args.has("sloppy")
 		game._on_roster()
 
+## Pictures for the how-to-play book: --pic=1..7 freezes a small scene.
+func _pic(n: int) -> void:
+	game.art = true
+	var segs: Array = {1: ["village"], 2: ["train"], 3: ["train"], 4: ["train"], 5: ["train"], 6: ["grove", "mill"], 7: ["train"]}[n]
+	game.start_round({"seed": 3, "diff": 1, "chapter": -1, "tier": 1, "segs": segs, "night": false, "storm": false, "raiders": 1, "title": ""})
+	game.hud.root.visible = false
+	game.set_physics_process(false)
+	var r: Rocket = game.rocket
+	r.set_physics_process(false)
+	r.freeze = true
+	var o := Vector3(0, 0, -30.0)
+	if n in [1, 7]:
+		o = game.level.cradle * Vector3(0, 0, 1) + Vector3(0, 0, 13.0 if n == 1 else 0.0)
+	if n == 6:
+		o = Vector3(0, 0, game.level.mills[0].pos.z + 5.5)
+	var yaw := 0.0
+	var pos := o + Vector3(0, 1.95, 0)
+	r.global_transform = Transform3D(Basis(Vector3.UP, yaw), pos)
+	var spots: Array = []
+	for s in 4:
+		spots.append(r.grab_point([-1.5, -0.5, 0.6, 1.8][s]) - Vector3(0, 1.93, 0))
+	var hold := [true, true, true, true]
+	var items := [0, 0, 0, 0]
+	var spins := [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO]
+	var face := [0.0, 0.0, 0.0, 0.0]
+	var eye := o + Vector3(6.4, 2.5, -5.4)
+	var at := o + Vector3(0, 1.35, 0)
+	match n:
+		1: eye = o + Vector3(6.0, 2.7, 6.6); at = o + Vector3(-0.8, 2.3, -5.0)
+		2: hold[0] = true
+		3:
+			r.state = Rocket.FIZZ
+			r.state_t = 0.05
+			r.heat = 100.0
+			hold = [false, false, true, false]
+			spots = [o + Vector3(2.0, 0, -1.4), o + Vector3(-2.2, 0, -1.0), spots[2], o + Vector3(2.4, 0, 1.6)]
+			face = [2.2, -2.2, 0.0, 2.4]
+		4:
+			r.global_position.y = 0.32
+			hold = [false, false, false, false]
+			var j: Vector3 = game.level.jars[1] - Vector3(1.1, 0, 0)
+			r.global_position = j + Vector3(-2.6, 0.32, -0.5)
+			spots = [j, r.global_position + Vector3(1.2, -0.3, -0.6), r.global_position + Vector3(-1.2, -0.3, 0.6), r.global_position + Vector3(-1.1, -0.3, -1.2)]
+			items = [1, 1, 0, 0]
+			face = [-PI * 0.5, PI * 0.5, -PI * 0.5, -PI * 0.5]
+			o = j + Vector3(-1.4, 0, 0)
+			eye = o + Vector3(1.6, 2.7, 6.0); at = o + Vector3(0, 0.8, 0)
+		5:
+			hold = [true, true, false, true]
+			spots[2] = o + Vector3(2.0, 0, 0.5)
+			face[2] = 2.7
+			var t: Raider = game.raiders[0]
+			t.set_physics_process(false)
+			t.visible = true
+			t.mark.visible = true
+			t.global_position = r.grab_point(1.9) + Vector3(0.25, -1.93, 0.6)
+			spots[3] = r.grab_point(0.4) - Vector3(0, 1.93, 0)
+			for i in 20:
+				t.model.animate(0.03, Vector3(2, 0, 1), true, true, Vector2.ZERO, 0, false, false)
+			t.model.rotation.y = 2.6
+			eye = o + Vector3(5.6, 2.5, 5.6); at = o + Vector3(0.4, 1.5, 0.6)
+		6:
+			game.level.mills[0].node.rotation.y = -0.4 if game.level.mills[0].pos.x < 0 else 2.7
+			eye = o + Vector3(-3.0, 3.6, 7.6); at = o + Vector3(0.6, 1.2, -4.0)
+		7:
+			r.global_transform = game.mount_pose()
+			hold = [false, false, false, false]
+			items = [2, 0, 0, 0]
+			spots = [o + Vector3(1.1, 0, 0.9), o + Vector3(-2.6, 0, 3.0), o + Vector3(4.6, 0, 2.2), o + Vector3(-4.4, 0, 3.6)]
+			face = [0.6, PI - 0.3, PI + 0.2, PI + 0.4]
+			eye = o + Vector3(3.4, 2.2, 8.4); at = o + Vector3(-0.2, 2.3, 0)
+	r._fx()
+	for s in 4:
+		var p: Player = game.players[s]
+		p.set_physics_process(false)
+		p.tag.visible = false
+		p.global_position = spots[s]
+		p.model.rotation.y = face[s]
+		for i in 30:
+			p.model.animate(0.03, Vector3(0, 0, -3) if hold[s] or n in [3, 7] and s > 0 else Vector3.ZERO, true, hold[s], spins[s], items[s], false, n in [3, 7] and s > 0 and not hold[s])
+	if n == 5:
+		game.players[2].bubble.text = "HEY!"
+		game.players[2].bubble.visible = true
+	game.cam.global_position = eye
+	game.cam.look_at(at, Vector3.UP)
+	game.cam.fov = 44
+	game.cam.h_offset = 0
+	game.cam.v_offset = 0
+
+## Two processes walk through everything a group does around a round:
+## find the room, join by code, dress up, ready, story, round, result, back to the room, kick.
+func _flow() -> void:
+	var host: bool = args.flow == "host"
+	var phases := []
+	var watch := func() -> void:
+		var n: String = game.Phase.keys()[game.phase]
+		if phases.is_empty() or phases[-1] != n:
+			phases.append(n)
+	get_tree().process_frame.connect(watch)
+	if args.has("port"):
+		Net.beacon_port = Net.port + 500
+	if host:
+		game.hud._host()
+		Net.set_room("chapter", 0)
+		Net.set_room("diff", 2)
+		while Net.human_count() < 2 or not Net.waiting_for().is_empty():
+			await get_tree().create_timer(0.2).timeout
+		print("FLOW host sees: ", Net.roster[1].name, " look ", Net.roster[1].look, " ready ", Net.roster[1].ready, " bots ", Net.roster[2].bot)
+		game.begin()
+		while game.phase == game.Phase.STORY:
+			await get_tree().create_timer(0.3).timeout
+			game.story_next()
+		await get_tree().create_timer(2.0).timeout
+		game._finish(300.0, "")
+		await get_tree().create_timer(1.5).timeout
+		game.to_lobby.rpc()
+		await get_tree().create_timer(1.0).timeout
+		print("FLOW host back in room: ready=", Net.roster[1].ready, " humans=", Net.human_count())
+		Net.kick(1)
+		await get_tree().create_timer(1.5).timeout
+		print("FLOW host after kick: humans=", Net.human_count(), " seat 1 bot=", Net.roster[1].bot)
+	else:
+		var why := []
+		Net.join_failed.connect(func(w: String) -> void: why.append(w))
+		Net.my_name = "Dao"
+		game.hud.show_rooms()
+		while Net.room_list().is_empty():
+			await get_tree().create_timer(0.2).timeout
+		var r: Dictionary = Net.room_list()[0]
+		print("FLOW client found: ", r.name, " | ", r.what, " | ", r.diff, " | ", r.p, "/4")
+		var code := Net.code_from_ip(r.ip)
+		print("FLOW code ", code, " -> ", Net.ip_from_code(code), " ok=", Net.ip_from_code(code) == r.ip)
+		game.hud._join(code, r.port)
+		while Net.my_slot() < 0:
+			await get_tree().create_timer(0.1).timeout
+		print("FLOW client in room screen=", game.hud.in_room, " chapter=", Net.room.chapter, " diff=", Net.room.diff)
+		await get_tree().create_timer(0.4).timeout
+		Net.set_me([5, 4], true)
+		while why.is_empty():
+			await get_tree().create_timer(0.2).timeout
+		print("FLOW client told: ", why[0], " | online=", Net.online)
+		await get_tree().create_timer(0.5).timeout
+	print("FLOW phases ", " > ".join(phases))
+	get_tree().quit()
+
 ## Poses a scene for store art: everyone hanging off a live rocket over the village.
 func _art(kind: String) -> void:
 	game.art = true
-	game.start_round(2 if kind == "key" else 0, 1)
+	game.start_round(_recipe({"tier": "2" if kind == "key" else "0", "seed": "1"}))
 	game.hud.root.visible = false
 	if kind == "key":
 		var cl := CanvasLayer.new()
@@ -99,17 +258,38 @@ func _art(kind: String) -> void:
 		game.cam.look_at(r.grab_point(-1.25), Vector3.UP)
 		game.cam.fov = 40
 
+## --chapter=0..4 plays a story chapter; otherwise --tier, --weather=0..3, --segs=a,b. --diff=0..2, default 1.
+func _recipe(a: Dictionary) -> Dictionary:
+	var ch := int(a.get("chapter", "-1"))
+	var rm := {"mode": 0 if ch >= 0 else 1, "chapter": ch, "tier": int(a.get("tier", "0")), "diff": int(a.get("diff", "1")), "weather": int(a.get("weather", "0"))}
+	var rc := Story.make_round(rm, int(a.get("seed", "1")))
+	if a.has("segs"):
+		rc.segs = Array(a.segs.split(","))
+	if a.has("raiders"):
+		rc.raiders = int(a.raiders)
+	return rc
+
 func _physics_process(dt: float) -> void:
 	t += dt
+	if args.has("pic"):
+		if not started and t > 0.3:
+			started = true
+			_pic(int(args.pic))
+		return
 	if args.has("art"):
 		if not started:
 			started = true
 			_art(args.art)
 		return
 	var wait_for := int(args.get("humans", "1"))
-	if not started and t > 0.5 and not args.has("menu") and not args.has("join") and Net.human_count() >= wait_for:
+	if not started and t > 0.5 and not args.has("menu") and not args.has("flow") and not args.has("join") and Net.human_count() >= wait_for:
 		started = true
-		game.start_round.rpc(int(args.get("tier", "0")), int(args.get("seed", "1")))
+		if args.has("train"):
+			game.practice()
+		elif args.has("story"):
+			game.start_story.rpc(_recipe(args), args.story, int(args.get("line", "0")))
+		else:
+			game.start_round.rpc(_recipe(args))
 		if args.has("powder"):
 			game.rocket.powder = float(args.powder)
 		if args.has("warp"):
@@ -117,7 +297,7 @@ func _physics_process(dt: float) -> void:
 			game.rocket.global_position = c + Vector3(0, 1.4, 0)
 			for s: int in game.players:
 				game.players[s].place(c + Vector3(-1.5 + s, 0.3, 1.5), 0.0)
-	if game.rocket == null:
+	if game.rocket == null or args.has("flow"):
 		return
 	maxheat = maxf(maxheat, game.rocket.heat)
 	if game.rocket.state == Rocket.IDLE and game.rocket.holders.size() > 0:
@@ -157,8 +337,8 @@ func _physics_process(dt: float) -> void:
 		var jn := jolts.size()
 		print("JOLT p50=%.1f p80=%.1f p95=%.1f" % ([jolts[jn / 2], jolts[int(jn * 0.8)], jolts[int(jn * 0.95)]] if jn > 0 else [0, 0, 0]))
 		var names: Array = game.level.names
-		print("RESULT ", JSON.stringify({"tier": game.tier, "seed": game.seed_value, "route": names, "height": game._launch_h, "win": game._launch_h > Rocket.TIERS[game.tier].max * Rocket.TIERS[game.tier].rival,
-			"time": snappedf(Net.is_host() if false else game.TIMES[game.tier] - game.time_left, 0.1), "misfires": game.misfires, "powder": game.rocket.powder, "maxheat": snappedf(maxheat, 0.1), "holders_seen": seen_hold.keys(), "travel": snappedf(seen_move, 0.1), "voice_in": game.voice.packets_in, "pots": game.pots_broken, "stats": game.stats}))
+		print("RESULT ", JSON.stringify({"tier": game.tier, "seed": game.seed_value, "route": names, "height": game._launch_h, "diff": game.rc.diff, "chapter": game.rc.chapter, "weather": Story.WEATHER[(1 if game.rc.night else 0) + (2 if game.rc.storm else 0)], "win": game._launch_h > game.rival_height(), "limit": int(game.time_total),
+			"time": snappedf(game.time_total - game.time_left, 0.1), "misfires": game.misfires, "powder": game.rocket.powder, "maxheat": snappedf(maxheat, 0.1), "holders_seen": seen_hold.keys(), "travel": snappedf(seen_move, 0.1), "voice_in": game.voice.packets_in, "pots": game.pots_broken, "stats": game.stats}))
 		get_tree().quit()
 	if t > float(args.get("limit", "600")):
 		print("TIMEOUT phase=%d state=%d s=%.1f/%.1f pos=%s" % [game.phase, game.rocket.state, game.level.project(game.rocket.global_position), game.level.total, str(game.rocket.global_position)])

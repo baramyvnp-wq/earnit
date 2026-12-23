@@ -4,6 +4,12 @@ Co-op physics comedy for 1 to 4 players. Carry a giant home-made festival rocket
 village to the launch tower. Every bump heats it up. At 100 it takes off early, with whoever is
 still holding on. Lose to the rival village and your team goes in the mud, as tradition demands.
 
+- **Story:** five chapters about a drought, a talking Toad King and a cheating neighbour, with an ending.
+- **Quick game:** pick one of four rockets, the weather and the difficulty; the course is shuffled every time.
+- **Difficulty:** Relaxed, Festival and Legend.
+- **Rooms:** open rooms on the network, room codes, ready check, kick, outfits, voice chat.
+- **Learning it:** an illustrated guide, a practice yard and a hint card at every new area.
+
 ![Key art](store/key_art.png)
 
 Godot 4.7.2, GDScript, Compatibility renderer (runs on weak laptops, Steam Deck and browsers).
@@ -15,6 +21,7 @@ licences to clear. Fonts are SIL OFL.
 - Open `project.godot` in Godot 4.7.2 and press F5.
 - `tools/export.sh [windows|linux|web]` writes to `build/` (needs the matching export templates).
 - `python3 tools/make_audio.py` regenerates the audio.
+- `tools/guide_pics.sh` re-renders the pictures in the how-to-play book.
 - Controls and how to play with friends: `HOW_TO_PLAY.txt`.
 
 ## Tests (headless, no window needed)
@@ -22,21 +29,25 @@ licences to clear. Fonts are SIL OFL.
 | Command | What it checks |
 | --- | --- |
 | `tests/check.sh` | every script compiles |
-| `tests/run.sh --auto --tier=2 --seed=6` | bots carry a rocket start to finish; fails if they get stuck |
-| `tests/balance.sh "0 11" "1 13" "2 14"` | difficulty with a clumsy simulated player plus 3 bots |
-| `tests/net.sh` | two real processes play one round over the network, with voice packets |
+| `tests/run.sh --auto --chapter=2 --seed=6` | bots carry a rocket start to finish; fails if they get stuck |
+| `tests/balance.sh "--chapter=0 --seed=1" "--tier=3 --weather=2 --diff=2 --seed=5"` | difficulty with a clumsy simulated player plus 3 bots. `CAREFUL=1` for a steady one who uses water |
+| `tests/net.sh "0 --chapter=1"` | two real processes play one round over the network, with voice packets |
+| `tests/room.sh` | two processes: find a room, join by code, ready up, story, round, back to the room, kick |
 | `tests/shots.sh OUT "2,8" --auto --tier=0` | screenshots at given seconds (needs xvfb) |
 
 ## Where things are
 
 | File | Job |
 | --- | --- |
-| `scripts/game.gd` | round flow, rules, camera, network messages |
+| `scripts/story.gd` | all story text, difficulty numbers, and what each chapter contains |
+| `scripts/game.gd` | round flow, rules, weather, hazards, camera, network messages |
+| `scripts/hud.gd`, `room.gd`, `guide.gd` | menus and meters, the room screen, the how-to-play book |
 | `scripts/rocket.gd` | rocket physics, heat, misfires. Sizes and rival heights are in `TIERS` |
 | `scripts/player.gd`, `player_model.gd` | villager movement and looks |
 | `scripts/bot.gd` | bot teammates |
-| `scripts/level.gd` | course builder. Add a `_seg_name()` and list it in `SETS` to add an area |
-| `scripts/net.gd` | lobby and transport. A Steam peer would replace ENet here |
+| `scripts/raider.gd`, `buffalo.gd`, `npc.gd` | thieves, buffalo, story characters |
+| `scripts/level.gd` | course builder. Add a `_seg_name()` and list it in `Story.POOL` to add an area |
+| `scripts/net.gd` | rooms, room codes, room list, transport. A Steam lobby would replace ENet here |
 | `scripts/voice.gd` | proximity voice chat |
 
 The host simulates the rocket, animals and score. Each player simulates their own villager.

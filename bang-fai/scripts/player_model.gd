@@ -2,12 +2,23 @@ class_name PlayerModel
 extends Node3D
 ## Chunky villager with googly eyes, checked sash and a silly hat. Built and animated in code.
 
-const LOOKS := [
-	{"shirt": Color("e8432e"), "legs": Color("3a3f6b"), "skin": Color("c98a5c"), "hat": "straw"},
-	{"shirt": Color("2f9e8f"), "legs": Color("5b3a63"), "skin": Color("b87a4e"), "hat": "band"},
-	{"shirt": Color("f7b32b"), "legs": Color("2f5d50"), "skin": Color("d69c6e"), "hat": "bucket"},
-	{"shirt": Color("a05bc4"), "legs": Color("7a3b2e"), "skin": Color("c08457"), "hat": "flower"},
+const COLORS := [
+	["Red", Color("e8432e"), Color("3a3f6b"), Color("c98a5c")],
+	["Teal", Color("2f9e8f"), Color("5b3a63"), Color("b87a4e")],
+	["Yellow", Color("f7b32b"), Color("2f5d50"), Color("d69c6e")],
+	["Purple", Color("a05bc4"), Color("7a3b2e"), Color("c08457")],
+	["Blue", Color("3b6fc4"), Color("6b3a3a"), Color("a86f47")],
+	["Pink", Color("e874a8"), Color("3f5a7a"), Color("d8a578")],
+	["Green", Color("6fae3a"), Color("57406b"), Color("b57c50")],
+	["White", Color("f4ead6"), Color("8a3340"), Color("9c6540")],
 ]
+const HATS := ["Straw hat", "Headband", "Bucket hat", "Flower", "Scooter helmet", "Pot", "Toad hat", "Festival crown"]
+const HAT_STARS := [0, 0, 0, 0, 0, 3, 7, 12]      # story stars needed to wear each one
+const _HAT_ID := ["straw", "band", "bucket", "flower", "helmet", "pot", "toad", "crown"]
+
+static func look(c: int, h: int) -> Dictionary:
+	var k: Array = COLORS[posmod(c, COLORS.size())]
+	return {"shirt": k[1], "legs": k[2], "skin": k[3], "hat": _HAT_ID[posmod(h, HATS.size())]}
 
 var pivot := Node3D.new()            # tumbles around the belly
 var torso: MeshInstance3D
@@ -24,8 +35,8 @@ var _eye_v := Vector2.ZERO
 var _eye := Vector2.ZERO
 static var _mud: StandardMaterial3D
 
-func setup(slot: int) -> void:
-	var l: Dictionary = LOOKS[slot % 4]
+func setup(l: Dictionary) -> void:
+	var hair: Color = l.get("hair", Color("2a2028"))
 	add_child(pivot)
 	pivot.position.y = 0.7
 	var k := MeshKit.new()
@@ -40,7 +51,11 @@ func setup(slot: int) -> void:
 		k.ball(Vector3(s * 0.31, 1.2, 0), Vector3(0.06, 0.085, 0.06), l.skin.darkened(0.08), 7, 5)
 	k.ball(Vector3(0, 1.17, -0.31), Vector3(0.055, 0.045, 0.05), l.skin.darkened(0.12), 7, 5)
 	k.ball(Vector3(0, 1.075, -0.265), Vector3(0.09, 0.028, 0.04), Color("7a2f2a"), 8, 5)
-	k.ball(Vector3(0, 1.33, 0.05), Vector3(0.325, 0.235, 0.3), Color("2a2028"), 12, 7)
+	k.ball(Vector3(0, 1.33, 0.05), Vector3(0.325, 0.235, 0.3), hair, 12, 7)
+	if l.has("stache"):
+		for s: float in [-1.0, 1.0]:
+			k.ball(Vector3(s * 0.085, 1.115, -0.3), Vector3(0.1, 0.035, 0.05), hair, 8, 5)
+		k.cyl(Vector3(0, 0.98, -0.02), Vector3(0, 1.02, -0.02), 0.27, 0.25, Color("f5b829"), 14, true)
 	match l.hat:
 		"straw":
 			k.cyl(Vector3(0, 1.36, 0.02), Vector3(0, 1.68, 0.02), 0.56, 0.02, Color("ecc977"), 14, true)
@@ -52,6 +67,32 @@ func setup(slot: int) -> void:
 		"bucket":
 			k.cyl(Vector3(0, 1.42, 0), Vector3(0, 1.64, 0), 0.315, 0.24, Color("3b6fc4"), 12, true)
 			k.cyl(Vector3(0, 1.34, 0), Vector3(0, 1.42, 0), 0.43, 0.32, Color("3260ae"), 12, true)
+		"helmet":
+			k.ball(Vector3(0, 1.36, 0.03), Vector3(0.37, 0.33, 0.37), Color("e8432e"), 14, 8)
+			k.box(Vector3(0, 1.42, -0.3), Vector3(0.5, 0.05, 0.2), Color("fbeed3"))
+			k.cyl(Vector3(0, 1.3, 0.03), Vector3(0, 1.34, 0.03), 0.38, 0.38, Color("fbeed3"), 14, true)
+		"pot":
+			k.cyl(Vector3(0, 1.36, 0.02), Vector3(0, 1.6, 0.02), 0.36, 0.42, Color("b5552f"), 12, true)
+			k.cyl(Vector3(0, 1.6, 0.02), Vector3(0, 1.78, 0.02), 0.42, 0.24, Color("c96b3c"), 12, true)
+			k.cyl(Vector3(0, 1.4, 0.02), Vector3(0, 1.45, 0.02), 0.385, 0.395, Color("fbeed3"), 12)
+		"toad":
+			k.ball(Vector3(0, 1.46, 0.03), Vector3(0.37, 0.22, 0.37), Color("6f9e3a"), 12, 7)
+			for s: float in [-1.0, 1.0]:
+				k.ball(Vector3(s * 0.19, 1.66, -0.1), Vector3.ONE * 0.12, Color("6f9e3a"), 9, 6)
+				k.ball(Vector3(s * 0.19, 1.68, -0.18), Vector3.ONE * 0.075, Color("ffe07a"), 8, 5)
+				k.ball(Vector3(s * 0.19, 1.68, -0.24), Vector3(0.045, 0.025, 0.02), Color("17121a"), 6, 4)
+		"crown":
+			k.cyl(Vector3(0, 1.4, 0), Vector3(0, 1.52, 0), 0.34, 0.31, Color("f5b829"), 12, true)
+			k.cyl(Vector3(0, 1.52, 0), Vector3(0, 1.72, 0), 0.24, 0.17, Color("e8432e"), 12, true)
+			k.cyl(Vector3(0, 1.72, 0), Vector3(0, 2.15, 0), 0.17, 0.01, Color("f5b829"), 10, true)
+			for s: float in [-1.0, 1.0]:
+				k.cyl(Vector3(s * 0.33, 1.42, 0), Vector3(s * 0.46, 1.78, 0), 0.08, 0.01, Color("f5b829"), 5)
+		"bun":
+			k.ball(Vector3(0, 1.58, 0.12), Vector3(0.19, 0.17, 0.19), hair, 10, 6)
+			k.cyl(Vector3(-0.28, 1.62, 0.1), Vector3(0.28, 1.6, 0.14), 0.018, 0.018, Color("f5b829"), 5)
+		"topknot":
+			k.ball(Vector3(0, 1.62, 0.02), Vector3(0.1, 0.13, 0.1), hair, 8, 5)
+			k.cyl(Vector3(0, 1.34, 0.0), Vector3(0, 1.42, 0.0), 0.335, 0.318, Color("e8432e"), 14, true)
 		"flower":
 			k.ball(Vector3(0, 1.58, 0.1), Vector3(0.16, 0.17, 0.16), Color("2a2028"), 9, 6)
 			for i in 5:

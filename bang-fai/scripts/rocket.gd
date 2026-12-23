@@ -9,7 +9,8 @@ enum { IDLE, FIZZ, FLY, MOUNTED, COUNTDOWN, LAUNCHED }
 const TIERS := [
 	{"name": "Bang Fai Kilo", "length": 3.6, "radius": 0.19, "mass": 30.0, "vol": 1.1, "max": 320.0, "rival": 0.56},
 	{"name": "Bang Fai Muen", "length": 5.0, "radius": 0.27, "mass": 55.0, "vol": 1.0, "max": 900.0, "rival": 0.62},
-	{"name": "Bang Fai Saen", "length": 6.6, "radius": 0.36, "mass": 90.0, "vol": 1.15, "max": 2400.0, "rival": 0.66},
+	{"name": "Bang Fai Saen", "length": 6.6, "radius": 0.36, "mass": 90.0, "vol": 1.0, "max": 2400.0, "rival": 0.66},
+	{"name": "Bang Fai Lan", "length": 7.8, "radius": 0.42, "mass": 122.0, "vol": 0.95, "max": 6000.0, "rival": 0.6},
 ]
 const JOLT_OK := 9.0
 const GRIP := 700.0                  # most force one villager can put into the rocket
@@ -30,6 +31,7 @@ var _wob := Vector3.ZERO
 var _pending := 0.0
 var _pending_at := Vector3.ZERO
 var _wet := 0.0
+var _jam := 0.0                        # how long the team has been pushing without getting anywhere
 var jolt := 0.0                       # how roughly it is being shaken right now
 var _pv := Vector3.ZERO
 var _pw := Vector3.ZERO
@@ -41,6 +43,7 @@ var drips: CPUParticles3D
 var flame: CPUParticles3D
 var smoke: CPUParticles3D
 var steam: CPUParticles3D
+var lamp: OmniLight3D
 var fuse_snd: AudioStreamPlayer3D
 var roar_snd: AudioStreamPlayer3D
 var body_mesh: MeshInstance3D
@@ -89,7 +92,7 @@ func _build_mesh() -> void:
 	var R := radius
 	var a := -L * 0.36
 	var b := L * 0.08
-	var cols: Array = [[Color("2f5fb3"), Color("fbeed3")], [Color("c8322e"), Color("f5b829")], [Color("7a2f8f"), Color("f5b829")]][tier]
+	var cols: Array = [[Color("2f5fb3"), Color("fbeed3")], [Color("c8322e"), Color("f5b829")], [Color("7a2f8f"), Color("f5b829")], [Color("d61f3a"), Color("fff3d0")]][tier]
 	var n := 10
 	for i in n:
 		var z0 := lerpf(a, b, float(i) / n)
@@ -134,6 +137,14 @@ func _build_mesh() -> void:
 	flame = Fx.flame(self, Vector3(0, 0, b + 0.1), radius)
 	smoke = Fx.smoke(self, Vector3(0, 0, b + 0.3), radius)
 	steam = Fx.steam(self, length)
+	if game.rc.night:
+		lamp = OmniLight3D.new()
+		lamp.light_color = Color("ffbe6b")
+		lamp.light_energy = 2.2
+		lamp.omni_range = 15.0
+		lamp.omni_attenuation = 1.1
+		lamp.position = Vector3(0, 1.1, -L * 0.25)
+		add_child(lamp)
 	fuse_snd = Sfx.loop3d("fuse", self, -4.0)
 	roar_snd = Sfx.loop3d("roar", self, 2.0)
 
@@ -154,6 +165,10 @@ func reach(p: Vector3) -> float:
 
 func weight() -> float:
 	return mass * 9.8 * gravity_scale
+
+## Small teams get a lighter rocket, so two friends without bots can still lift the big ones.
+func fit_team(n: int) -> void:
+	mass = float(TIERS[tier].mass) * clampf(0.28 + n * 0.18, 0.4, 1.0)
 
 func share() -> float:
 	return weight() / maxf(1.0, holders.size()) / GRIP
@@ -180,17 +195,17 @@ func _host(dt: float) -> void:
 	if state == IDLE:
 		_carry(dt)
 		if _calm > 2.0:
-			heat = maxf(0.0, heat - 2.6 * dt)
+			heat = maxf(0.0, heat - (2.6 + (1.2 if game.rc.storm else 0.0)) * game.d("cool") * dt)
 		# rough handling: jerky starts, hard turns and hopping all warm the powder
 		var j := (linear_velocity - _pv).length() / dt + (angular_velocity - _pw).length() / dt * length * 0.3
 		jolt = lerpf(jolt, minf(j, 40.0), 1.0 - exp(-dt * 7.0))
 		if jolt > JOLT_OK and holders.size() > 0:
-			heat += minf(jolt - JOLT_OK, 14.0) * 1.5 * float(TIERS[tier].vol) * dt
+			heat += minf(jolt - JOLT_OK, 14.0) * 1.5 * float(TIERS[tier].vol) * game.d("heat") * dt
 			_calm = minf(_calm, 1.2)
 		if _pending > 0.0 and _bump_cd <= 0.0:
 			_bump_cd = 0.18
 			_calm = 0.0
-			var add := minf(_pending * 4.6 * float(TIERS[tier].vol), 34.0)
+			var add := minf(_pending * 4.6 * float(TIERS[tier].vol) * game.d("heat"), 38.0)
 			heat += add
 			game.on_bump(add, _pending_at)
 		_pending = 0.0
@@ -207,6 +222,11 @@ func _host(dt: float) -> void:
 		_fly(dt)
 	_pv = linear_velocity
 	_pw = angular_velocity
+	if state in [IDLE, FIZZ]:
+		if game.wind != Vector3.ZERO:
+			apply_central_force(game.wind * weight() * (0.16 if holders.size() > 0 else 0.3))
+		if game.rc.storm and state_t > 0.0:
+			powder = maxf(0.0, powder - 0.05 * dt)       # damp weather, damp powder
 	if state in [IDLE, FIZZ, FLY]:
 		var p := global_position
 		if game.level.in_river(p) or p.y < -8.0 or absf(p.x) > Level.W + 4.0 or not p.is_finite():
@@ -218,9 +238,10 @@ func _host(dt: float) -> void:
 		else:
 			_wet = 0.0
 
-func _carry(_dt: float) -> void:
+func _carry(dt: float) -> void:
 	var n := holders.size()
 	angular_damp = 4.0 if n > 0 else 1.2
+	physics_material_override.friction = 0.08 if n > 0 else 0.55      # slide along walls, do not wedge
 	var com := global_transform * center_of_mass
 	for s: int in holders.keys():
 		var p: Player = game.players.get(s)
@@ -238,6 +259,19 @@ func _carry(_dt: float) -> void:
 		var f := err * 2200.0 * (mass / 40.0) - (pv - p.velocity) * 250.0 * (mass / 40.0)
 		f.y += minf(weight() / n, GRIP * 0.85)
 		apply_force(f.limit_length(GRIP * 1.15), gp - global_position)
+	var pushing := false
+	for s: int in holders:
+		pushing = pushing or game.players[s].want.length() > 0.5
+	_jam = _jam + dt if n >= 2 and pushing and linear_velocity.length() < 0.45 else maxf(0.0, _jam - dt * 1.5)
+	if _jam > 4.0:
+		# wedged in a gate or a corner: ease it back towards the road until it moves again
+		var sc: float = game.level.project(global_position)
+		var road: Vector3 = game.level.at(sc + 2.0) - game.level.at(sc - 2.0)
+		var turn := Vector3(-global_basis.z.x, 0, -global_basis.z.z).signed_angle_to(Vector3(road.x, 0, road.z), Vector3.UP)
+		apply_torque(Vector3.UP * clampf(turn * 1.5, -1.0, 1.0) * weight() * length * 0.3)
+		var c: Vector3 = game.level.at(sc) - global_position
+		c.y = 0.0
+		apply_central_force(c.limit_length(1.0) * weight() * 0.5)
 	if n >= 2:
 		# two or more carriers naturally level it out; stops it ending up planted nose-down
 		var z := global_basis.z

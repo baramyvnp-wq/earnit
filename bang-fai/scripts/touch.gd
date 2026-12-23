@@ -23,7 +23,7 @@ func _buttons() -> Dictionary:
 	var s := size
 	var u := minf(s.y, s.x) / 720.0
 	u = clampf(u, 0.75, 1.6)
-	return {"grab": [Vector2(s.x - 118 * u, s.y - 130 * u), 74 * u], "jump": [Vector2(s.x - 268 * u, s.y - 88 * u), 52 * u], "use": [Vector2(s.x - 92 * u, s.y - 286 * u), 52 * u]}
+	return {"grab": [Vector2(s.x - 118 * u, s.y - 130 * u), 74 * u], "jump": [Vector2(s.x - 268 * u, s.y - 88 * u), 52 * u], "use": [Vector2(s.x - 92 * u, s.y - 286 * u), 52 * u], "hey": [Vector2(s.x - 226 * u, s.y - 232 * u), 46 * u]}
 
 func _input(e: InputEvent) -> void:
 	if game.phase != game.Phase.PLAY or game.hud.blocking():
@@ -41,6 +41,8 @@ func _input(e: InputEvent) -> void:
 						jump = true
 					elif n == "use":
 						use = true
+					elif n == "hey":
+						game.shout()
 					queue_redraw()
 					return
 			if e.position.y < 90:
@@ -105,10 +107,10 @@ func _draw() -> void:
 		var b: Array = _buttons()[n]
 		var on := (n == "grab" and grab) or (n == "jump" and jump) or (n == "use" and use)
 		var dim := n == "use" and use_label == ""
-		var col := Color("e8432e") if n == "grab" else (Color("2f9e8f") if n == "jump" else Color("f5b829"))
+		var col := Color("e8432e") if n == "grab" else (Color("2f9e8f") if n == "jump" else (Color("d6478c") if n == "hey" else Color("f5b829")))
 		draw_circle(b[0], b[1], Color(col, 0.3 if dim else (1.0 if on else 0.82)))
 		draw_arc(b[0], b[1], 0, TAU, 40, Color(1, 0.95, 0.85, 0.4 if dim else 0.95), 4, true)
-		var t: String = {"grab": "LET GO" if grab else "GRAB", "jump": "JUMP", "use": "USE"}[n]
+		var t: String = {"grab": "LET GO" if grab else "GRAB", "jump": "JUMP", "use": "USE", "hey": "HEY!"}[n]
 		var fs := int(b[1] * 0.42)
 		var w := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		draw_string(font, b[0] + Vector2(-w * 0.5, fs * 0.36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, 0.5 if dim else 1.0) if n != "use" else Color(ink, 0.4 if dim else 1.0))

@@ -1,18 +1,12 @@
 class_name Level
 extends Node3D
-## Builds one course from a seed: start yard, a shuffled set of segments, launch field.
-## Every peer builds the same course from the same (tier, seed), so nothing here is synced.
+## Builds one course from a round recipe (see Story.make_round): start yard, the listed segments, launch field.
+## Every peer builds the same course from the same recipe, so nothing here is synced.
 ## The course always runs towards -Z. `path` is the line carriers should follow.
 
 const W := 8.0                       # half width of the playable corridor
 const L_WORLD := 1
 const L_BOUNDS := 16
-
-const SETS := [
-	{"always": ["village", "river"], "pool": ["market", "paddy", "temple"], "extra": 2},
-	{"always": ["buffalo", "river"], "pool": ["market", "paddy", "temple", "village"], "extra": 3},
-	{"always": ["temple", "hill", "river", "buffalo"], "pool": ["market", "paddy", "village"], "extra": 3},
-]
 
 const DIRT := Color("d9a066")
 const DIRT2 := Color("c98c52")
@@ -44,6 +38,12 @@ var pots: Array[Dictionary] = []
 var planks: Array[Dictionary] = []
 var buffalo_spots: Array[Vector3] = []
 var cracker_zones: Array[Dictionary] = []
+var monkey_zones: Array[Dictionary] = []
+var mills: Array[Dictionary] = []        # rotating arms: pos, y, len, arms, speed, phase, node
+var night := false
+var storm := false
+var glow := MeshKit.new()             # lamps and anything else that shines at night
+static var _glow_mat: StandardMaterial3D
 var cradle := Vector3.ZERO           # where the rocket must be brought
 var tower_dir := Vector3(0, 0.96, -0.28).normalized()
 var mud_pit := Vector3.ZERO
@@ -55,9 +55,11 @@ var _grass: Array[Transform3D] = []
 var _palm_mesh: Array[Mesh] = []
 var _palms: Array[Transform3D] = []
 
-func build(t: int, seed_value: int) -> void:
-	tier = t
-	rng.seed = seed_value * 7919 + t
+func build(rc: Dictionary) -> void:
+	tier = rc.tier
+	night = rc.night
+	storm = rc.storm
+	rng.seed = int(rc.seed) * 7919 + tier
 	body = StaticBody3D.new()
 	body.collision_layer = L_WORLD
 	body.collision_mask = 0
@@ -69,16 +71,7 @@ func build(t: int, seed_value: int) -> void:
 	bounds.collision_layer = L_BOUNDS
 	bounds.collision_mask = 0
 	add_child(bounds)
-	var conf: Dictionary = SETS[clampi(t, 0, 2)]
-	var pool: Array = (conf.pool as Array).duplicate()
-	var list: Array = (conf.always as Array).duplicate()
-	for i in int(conf.extra):
-		list.append(pool.pop_at(rng.randi() % pool.size()))
-	for i in range(list.size() - 1, 0, -1):
-		var j := rng.randi() % (i + 1)
-		var tmp: Variant = list[i]
-		list[i] = list[j]
-		list[j] = tmp
+	var list: Array = rc.segs
 	_start_yard()
 	for s: String in list:
 		checkpoints.append(Vector3(0, 0, _z))
@@ -133,6 +126,12 @@ func in_mud(p: Vector3) -> bool:
 			return true
 	return false
 
+func on_bridge(z: float) -> bool:
+	for r in rivers:
+		if z > r.position.z - 0.6 and z < r.end.z + 0.6:
+			return true
+	return false
+
 func in_river(p: Vector3) -> bool:
 	return p.y < -0.9
 
@@ -142,6 +141,15 @@ func _flush() -> void:
 		var n := kit.node()
 		add_child(n)
 	kit = MeshKit.new()
+	if not glow.empty():
+		if _glow_mat == null:
+			_glow_mat = MeshKit.material().duplicate()
+			_glow_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			_glow_mat.disable_fog = true
+		var g := glow.node(_glow_mat)
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(g)
+	glow = MeshKit.new()
 
 func _shape(c: Vector3, s: Vector3, b := Basis.IDENTITY, to: StaticBody3D = null) -> void:
 	var sh := CollisionShape3D.new()
@@ -245,6 +253,16 @@ func _festoon(z: float) -> void:
 	var l := _pole(Vector3(-W - 0.7, 0, z))
 	var r := _pole(Vector3(W + 0.7, 0, z - 1.0))
 	_bunting(l, r, 18)
+	if night:
+		for i in 5:
+			_lantern(l.lerp(r, (i + 0.5) / 5.0) - Vector3.UP * (sin((i + 0.5) / 5.0 * PI) * 0.7 + 0.45))
+
+func _lantern(p: Vector3) -> void:
+	glow.ball(p, Vector3(0.24, 0.29, 0.24), Color("ffb347"), 9, 6)
+	glow.ball(p, Vector3(0.27, 0.12, 0.27), Color("ffe6a3"), 9, 4)
+	kit.reset()
+	kit.cyl(p + Vector3(0, 0.27, 0), p + Vector3(0, 0.34, 0), 0.12, 0.08, RED, 7)
+	kit.cyl(p - Vector3(0, 0.45, 0), p - Vector3(0, 0.27, 0), 0.02, 0.07, RED, 5)
 
 func _house(p: Vector3, yaw: float, col: Color) -> void:
 	kit.at(p, yaw)
@@ -259,6 +277,10 @@ func _house(p: Vector3, yaw: float, col: Color) -> void:
 	kit.box(Vector3(0.9, fl + 1.1, 1.92), Vector3(1.0, 1.8, 0.1), WOOD)
 	for x: float in [-1.0]:
 		kit.box(Vector3(x, fl + 1.4, 1.92), Vector3(1.2, 1.0, 0.1), Color("3c5a66"))
+		if night:
+			glow.at(p, yaw)
+			glow.box(Vector3(x, fl + 1.4, 1.98), Vector3(1.05, 0.86, 0.02), Color("ffc76b"))
+			glow.reset()
 		kit.box(Vector3(x - 0.8, fl + 1.4, 1.97), Vector3(0.5, 1.05, 0.08), Color("3f8f86"))
 		kit.box(Vector3(x + 0.8, fl + 1.4, 1.97), Vector3(0.5, 1.05, 0.08), Color("3f8f86"))
 	kit.roof(Vector3(0, fl + 2.5, 0.2), 6.4, 2.3, 6.6, Color("a8472f"), Color.TRANSPARENT)
@@ -508,6 +530,8 @@ func _seg_market() -> void:
 			kit.reset()
 			_shape(p + Vector3(0, 0.5, 0), Vector3(2.8, 1.0, 4.2))
 			_shape(p + Vector3(0, 3.6, 0), Vector3(3.6, 1.6, 4.8), Basis.IDENTITY)
+			if night:
+				_lantern(p + Vector3(-s * 1.75, 2.45, 0))
 	# pots crowd the lane from alternating sides
 	_way(0, 0)
 	var side := 1.0 if rng.randf() < 0.5 else -1.0
@@ -515,7 +539,7 @@ func _seg_market() -> void:
 		var z := 4.5 + i * 5.2
 		_pot_stack(Vector3(side * 1.25, 0, _z - z))
 		_pot_stack(Vector3(side * 2.15, 0, _z - z - 0.7))
-		if tier > 0:
+		if tier > 0 or night:
 			_pot_stack(Vector3(-side * 3.0, 0, _z - z - 1.4))
 		_way(-side * 0.75, z)
 		side = -side
@@ -557,7 +581,7 @@ func _seg_river() -> void:
 	for i in n:
 		var z := _z - (i + 0.5) * span / n
 		var bad := -1
-		if i > 3 and i < n - 4 and i - last_bad > (5 if tier == 0 else 3) and rng.randf() < 0.3 + tier * 0.12:
+		if i > 3 and i < n - 4 and i - last_bad > (5 if tier == 0 else 3) and rng.randf() < 0.32 + tier * 0.11:
 			bad = rng.randi() % 2
 			last_bad = i
 		for h in 2:
@@ -675,7 +699,7 @@ func _seg_buffalo() -> void:
 		kit.cyl(p, p + Vector3(0, 1.3, 0), 1.1, 1.15, Color("e8c565"), 10)
 		kit.cyl(p + Vector3(0, 1.3, 0), p + Vector3(0, 2.1, 0), 1.15, 0.1, Color("d9ae4a"), 10)
 		_shape(p + Vector3(0, 0.8, 0), Vector3(1.9, 1.6, 1.9))
-	for i in 1 + tier:
+	for i in mini(1 + tier, 3):
 		buffalo_spots.append(Vector3(4.5 if i % 2 == 0 else -4.5, 0, _z - 14.0 - i * 7.0))
 	_jar(Vector3(-3.0, 0, _z - 2.0))
 	for i in 5:
@@ -683,7 +707,7 @@ func _seg_buffalo() -> void:
 	_z -= length
 
 func _temple_wall(z: float, gap_x: float) -> void:
-	var g := 1.75
+	var g := 1.75 if tier < 2 else 2.2
 	var h := 3.3
 	for s: float in [-1.0, 1.0]:
 		var edge := gap_x + s * g
@@ -794,6 +818,120 @@ func _seg_hill() -> void:
 		_palm(Vector3((11 + rng.randf() * 14) * (1 if i % 2 == 0 else -1), h * 0.5, _z - 9 - i * 4.0))
 	_z -= length
 
+## Palm grove: a slalom between trunks, with monkeys overhead who disapprove.
+func _seg_grove() -> void:
+	var length := 38.0
+	_ground(length)
+	_way(0, 0)
+	var f := 1.0 if rng.randf() < 0.5 else -1.0
+	var perches: Array[Vector3] = []
+	for i in 5:
+		var z := 5.0 + i * 6.8
+		var p := Vector3(f * 1.7, 0, _z - z)
+		_palms.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU), p))
+		_shape(p + Vector3(0, 3, 0), Vector3(0.6, 6.0, 0.6))
+		var q := Vector3(-f * 6.4, 0, _z - z + 2.0)
+		_palms.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * 1.1), q))
+		_shape(q + Vector3(0, 3, 0), Vector3(0.6, 6.0, 0.6))
+		_monkey(p + Vector3(0, 4.6, 0), 0.0 if i % 2 == 0 else PI)
+		perches.append(p + Vector3(0, 5.2, 0))
+		_way(-f * 1.5, z)
+		f = -f
+	_way(0, length)
+	monkey_zones.append({"z0": _z - 1.0, "z1": _z - length + 2.0, "perches": perches})
+	kit.reset()
+	for i in 12:
+		var x := rng.randf_range(3.6, 7.4) * (1.0 if i % 2 == 0 else -1.0)
+		kit.ball(Vector3(x, 0.14, _z - 2 - i * 2.9), Vector3.ONE * 0.18, Color("7a5230") if i % 3 else Color("7a9a3a"), 7, 5)
+	for i in 14:
+		var s := 1.0 if i % 2 == 0 else -1.0
+		_palm(Vector3(s * (W + 1.5 + rng.randf() * 15), 0, _z - 1.5 - i * 2.6))
+	_jar(Vector3(-3.4 * f, 0, _z - 1.6))
+	_z -= length
+
+func _monkey(p: Vector3, yaw: float) -> void:
+	kit.at(p, yaw)
+	var c := Color("7a5236")
+	var face_c := Color("e0b48a")
+	kit.ball(Vector3(0, 0, -0.38), Vector3(0.24, 0.3, 0.22), c, 9, 6)
+	kit.ball(Vector3(0, -0.02, -0.52), Vector3(0.15, 0.2, 0.12), face_c, 8, 5)
+	kit.ball(Vector3(0, 0.42, -0.42), Vector3(0.23, 0.22, 0.21), c, 9, 6)
+	kit.ball(Vector3(0, 0.38, -0.57), Vector3(0.16, 0.15, 0.1), face_c, 8, 5)
+	for s: float in [-1.0, 1.0]:
+		kit.ball(Vector3(s * 0.24, 0.44, -0.4), Vector3(0.06, 0.09, 0.08), face_c, 6, 4)
+		kit.ball(Vector3(s * 0.07, 0.45, -0.65), Vector3.ONE * 0.05, Color.WHITE, 6, 4)
+		kit.ball(Vector3(s * 0.07, 0.45, -0.69), Vector3.ONE * 0.028, Color("17121a"), 5, 4)
+		kit.cyl(Vector3(s * 0.2, -0.15, -0.35), Vector3(s * 0.16, -0.3, 0.05), 0.07, 0.06, c, 5)
+	kit.cyl(Vector3(-0.2, 0.15, -0.4), Vector3(-0.18, 0.05, 0.0), 0.06, 0.05, c, 5)
+	kit.cyl(Vector3(0.2, 0.15, -0.4), Vector3(0.42, 0.6, -0.5), 0.06, 0.05, c, 5)
+	kit.ball(Vector3(0.45, 0.72, -0.52), Vector3.ONE * 0.16, Color("7a9a3a"), 7, 5)
+	kit.cyl(Vector3(0, -0.2, -0.2), Vector3(0.3, -0.75, -0.25), 0.04, 0.03, c, 5)
+	kit.reset()
+
+## Two buffalo-less rice mills. The low arm sweeps ankles, the high one sweeps rockets.
+func _seg_mill() -> void:
+	var length := 42.0
+	_ground(length)
+	_fence_side(length)
+	var f := 1.0 if rng.randf() < 0.5 else -1.0
+	_way(0, 0)
+	_way(-f * 0.6, 11.0)
+	_way(f * 0.6, 30.0)
+	_way(0, length)
+	_mill(Vector3(f * 5.6, 0, _z - 11.0), 0.3, 7.4, 2, f * 0.95)
+	_mill(Vector3(-f * 5.6, 0, _z - 30.0), 2.12, 7.4, 1, -f * 0.7)
+	kit.reset()
+	# rice stacks close off the far side, so nobody just walks around the arm
+	for q: Array in [[-f, 11.0], [f, 30.0]]:
+		for i in 3:
+			var p := Vector3(q[0] * 5.4, 0, _z - q[1] + (i - 1) * 3.0)
+			kit.box(p + Vector3(0, 0.55, 0), Vector3(4.6, 1.1, 2.7), Color("e8c565") if i % 2 == 0 else Color("dcb552"))
+			kit.box(p + Vector3(0, 1.4, 0), Vector3(3.6, 0.7, 2.1), Color("d9ae4a"))
+			_shape(p + Vector3(0, 1.2, 0), Vector3(4.6, 2.4, 2.9))
+	_jar(Vector3(f * 3.2, 0, _z - 20.5))
+	for i in 5:
+		_palm(Vector3((12 + rng.randf() * 16) * (1 if i % 2 == 0 else -1), 0, _z - 3 - i * 8.5))
+	_z -= length
+
+func _mill(p: Vector3, y: float, l: float, arms: int, speed: float) -> void:
+	kit.at(p)
+	kit.cyl(Vector3.ZERO, Vector3(0, 0.22, 0), 1.25, 1.2, Color("8d8794"), 12)
+	kit.cyl(Vector3(0, 0.2, 0), Vector3(0, 3.0, 0), 0.2, 0.16, WOOD, 8, true)
+	kit.cyl(Vector3(0, 2.75, 0), Vector3(0, 4.2, 0), 1.9, 0.05, Color("b8923e"), 10, true)
+	kit.ball(Vector3(0, 4.2, 0), Vector3.ONE * 0.16, GOLD, 6, 4)
+	kit.reset()
+	_shape(p + Vector3(0, 1.5, 0), Vector3(0.9, 3.0, 0.9))
+	var k := MeshKit.new()
+	for a in arms:
+		var d := Vector3(cos(TAU * a / arms), 0, sin(TAU * a / arms))
+		var n := 8
+		for i in n:
+			k.cyl(d * l * i / n, d * l * (i + 1) / n, 0.13, 0.13, Color("e8432e") if i % 2 == 0 else CREAM, 8, true)
+		k.ball(d * l, Vector3.ONE * 0.2, GOLD, 8, 5)
+	var nd := k.node()
+	nd.position = p + Vector3(0, y, 0)
+	add_child(nd)
+	mills.append({"pos": p, "y": y, "len": l, "arms": arms, "speed": speed, "phase": rng.randf() * TAU, "node": nd})
+
+## Practice yard: a gentle bend, a few pots to respect, a jar, then the launch field.
+func _seg_train() -> void:
+	var length := 34.0
+	_ground(length)
+	_fence_side(length)
+	_way(0, 0)
+	_way(2.2, 9)
+	_way(-2.2, 19)
+	_way(0, 28)
+	_way(0, length)
+	for i in 4:
+		_pot_stack(Vector3([-1.6, -2.4, 1.6, 2.4][i], 0, _z - [9.0, 9.6, 19.0, 19.6][i]))
+	_jar(Vector3(3.4, 0, _z - 25.0))
+	_festoon(_z - 14.0)
+	for i in 3:
+		for s: float in [-1.0, 1.0]:
+			_palm(Vector3(s * (11 + rng.randf() * 8), 0, _z - 4 - i * 10.0))
+	_z -= length
+
 func _kid(p: Vector3, yaw: float) -> void:
 	kit.at(p, yaw)
 	var skin := Color("c98a5c")
@@ -835,6 +973,9 @@ func _clouds() -> void:
 	m.emission_enabled = true
 	m.emission = Color("fff3e6")
 	m.emission_energy_multiplier = 0.34
+	if night or storm:
+		m.albedo_color = Color("5f6a8c") if night else Color("9aa1b0")
+		m.emission_energy_multiplier = 0.03 if night else 0.12
 	_multi(k.mesh(m), list)
 
 func _karst(p: Vector3, h: float, r: float) -> void:

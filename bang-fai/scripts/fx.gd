@@ -102,3 +102,42 @@ static func burst(parent: Node3D, pos: Vector3, cols: Array, amount := 40, speed
 	p.global_position = pos
 	p.emitting = true
 	p.finished.connect(p.queue_free)
+
+## Rain or wind: thin boxes streaming through a box around the camera.
+static func streaks(parent: Node3D, amount: int, size: Vector3, area: Vector3, vel: Vector3, col: Color, life: float) -> CPUParticles3D:
+	var p := _p(parent, Vector3.ZERO, amount, life, 0.02, [Color(col, 0.0), col, Color(col, 0.0)])
+	var m := BoxMesh.new()
+	m.size = size
+	var mat: StandardMaterial3D = (p.mesh as SphereMesh).material
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.material = mat
+	p.mesh = m
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	p.emission_box_extents = area
+	p.direction = vel.normalized()
+	p.spread = 0.0
+	p.initial_velocity_min = vel.length() * 0.9
+	p.initial_velocity_max = vel.length() * 1.1
+	p.gravity = Vector3.ZERO
+	return p
+
+## Red landing marker for falling things.
+static func ring(parent: Node3D, pos: Vector3, r: float) -> MeshInstance3D:
+	var n := MeshInstance3D.new()
+	var m := CylinderMesh.new()
+	m.top_radius = r
+	m.bottom_radius = r
+	m.height = 0.02
+	m.radial_segments = 24
+	m.rings = 0
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(0.92, 0.16, 0.1, 0.55)
+	mat.disable_fog = true
+	m.material = mat
+	n.mesh = m
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(n)
+	n.position = pos + Vector3(0, 0.03, 0)
+	return n

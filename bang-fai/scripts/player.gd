@@ -15,6 +15,8 @@ var peer := 1
 var brain: Bot
 var model: PlayerModel
 var tag: Label3D
+var bubble: Label3D
+var _look: Array = []
 var yaw := 0.0
 var item := 0                # 0 nothing, 1 bucket of water, 2 torch
 var flop_t := 0.0
@@ -53,9 +55,6 @@ func setup(g: Node3D, s: int) -> void:
 	sh.shape = cap
 	sh.position.y = 0.725
 	add_child(sh)
-	model = PlayerModel.new()
-	add_child(model)
-	model.setup(s)
 	tag = Label3D.new()
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	tag.font = load("res://fonts/body.woff2")
@@ -63,16 +62,44 @@ func setup(g: Node3D, s: int) -> void:
 	tag.outline_size = 18
 	tag.pixel_size = 0.0052
 	tag.position.y = 2.75
-	tag.modulate = (PlayerModel.LOOKS[s].shirt as Color).lightened(0.45)
 	tag.outline_modulate = Color("2a1a35")
 	add_child(tag)
+	bubble = tag.duplicate()
+	bubble.font = load("res://fonts/title.woff2")
+	bubble.font_size = 110
+	bubble.outline_size = 34
+	bubble.modulate = Color("ffd23f")
+	bubble.position.y = 3.3
+	bubble.visible = false
+	add_child(bubble)
+
+func _dress(l: Array) -> void:
+	if model and _look == l:
+		return
+	_look = l.duplicate()
+	if model:
+		model.queue_free()
+	model = PlayerModel.new()
+	add_child(model)
+	model.setup(PlayerModel.look(l[0], l[1]))
+	model.set_muddy(muddy)
+	tag.modulate = (PlayerModel.COLORS[l[0]][1] as Color).lightened(0.45)
+
+func shout() -> void:
+	bubble.text = ["HEY!", "OI!", "HOY!", "SHOO!"][randi() % 4]
+	bubble.visible = true
+	bubble.scale = Vector3.ONE * 0.4
+	var tw := bubble.create_tween()
+	tw.tween_property(bubble, "scale", Vector3.ONE, 0.12)
+	tw.tween_interval(0.5)
+	tw.tween_callback(func() -> void: bubble.visible = false)
 
 func configure(info: Dictionary) -> void:
+	_dress(info.look)
 	bot = info.bot
 	peer = info.peer
 	brain = Bot.new() if (bot and Net.is_host()) or (is_mine() and game.auto_me) else null
-	tag.text = info.name
-	tag.visible = not (is_mine() and not bot)
+	tag.text = info.name + ("\nREADY" if game.phase == game.Phase.MENU and info.ready and not bot else "")
 
 func is_mine() -> bool:
 	return peer == Net.my_id()
@@ -117,8 +144,11 @@ func _physics_process(dt: float) -> void:
 	model.rotation.y = yaw
 	var scared: bool = holding() and game.rocket.state in [Rocket.FIZZ, Rocket.FLY]
 	model.animate(dt, velocity, grounded, holding(), spin, item, dance, scared)
-	if bot:
-		tag.visible = not holding()
+	match game.phase:
+		game.Phase.STORY: tag.visible = false
+		game.Phase.MENU: tag.visible = game.hud.in_room
+		game.Phase.PLAY: tag.visible = not holding() if bot else not is_mine()
+		_: tag.visible = bot or not is_mine()
 	_step += Vector2(velocity.x, velocity.z).length() * dt
 	if grounded and flop_t <= 0.0 and _step > 1.5:
 		_step = 0.0
@@ -185,6 +215,8 @@ func _sim(dt: float) -> void:
 			under.y = 0.0
 			if under.length() > 0.1:
 				wish += under.limit_length(1.0) * 4.5
+		if game.wind != Vector3.ZERO:
+			wish += game.wind * (1.9 if hold else 1.3)
 		var acc := 42.0 if is_on_floor() else 14.0
 		velocity.x = move_toward(velocity.x, wish.x, acc * dt)
 		velocity.z = move_toward(velocity.z, wish.z, acc * dt)

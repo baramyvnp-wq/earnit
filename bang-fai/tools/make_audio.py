@@ -126,3 +126,16 @@ save("win", jingle([0, 2, 3, 5, 3, 5, 7, 10], .13, True)); save("lose", jingle([
 for nme in ("music", "cheer"):
     p = os.path.join(OUT, nme)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p + ".wav", "-c:a", "libvorbis", "-q:a", "4", p + ".ogg"], check=True); os.remove(p + ".wav")
+
+# --- story, weather and hazards (added after the music so earlier sounds stay identical)
+save("blip", voice(250, 235, .075, (520, 1300, 600, 1200), 1.5), .5)
+x = np.zeros(int(SR * .5))
+for i in range(9): at(x, voice(150 + i * 9, 170 + i * 9, .035, (500, 1200, 700, 1500), 2.5), .02 + i * .034)
+save("ribbit", x, .6)
+b = lp(noise(2.6), np.geomspace(1400, 70, int(SR * 2.6))) * env(2.6, .01, 4)
+for q in (.18, .4, .75): at(b, lp(noise(1.2), 300) * env(1.2, .02, 5) * 1.3, q)
+save("thunder", np.tanh(b * 5), .9)
+w = reson(noise(3.3), 420 + 160 * np.sin(2 * np.pi * T(3.3) / 3.0), 3) + .5 * lp(noise(3.3), 350)
+save("wind", loopify(w, .3), .8)
+save("rain", loopify(hp(lp(noise(2.3), 6500), 900), .3), .45)
+save("whoosh", reson(noise(.4), np.linspace(400, 1500, int(SR * .4)), 3) * np.sin(np.pi * T(.4) / .4), .6)

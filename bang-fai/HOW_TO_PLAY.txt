@@ -1,4 +1,6 @@
-BANG FAI!  prototype 0.1
+BANG FAI!  prototype 0.2
+
+New here? Main menu, How to play, Practice yard. It takes about two minutes.
 
 Carry the rocket to the launch tower, light it, and beat the rival village.
 Bumps and rough handling heat it up. At 100 heat it goes off early, with you on it.
@@ -9,12 +11,27 @@ Bumps and rough handling heat it up. At 100 heat it goes off early, with you on 
   Jump            Space          A
   Use             F/right mouse  X               (fill bucket, throw water, torch, light fuse)
   Talk            V              Left shoulder   (online only)
-  Shout "hey!"    Q              Y
+  Shout           Q              Y               (scares thieves)
   Menu            Esc            Start
 
+Dangers
+  Thieves pull the rocket: shout, throw water or run into them. On Legend they need two shouts.
+  Pale bridge planks break. Buffalo charge after a red !. Coconuts land on the red circles.
+  Rice mills: jump the low arm, wait for the high one. Wind: push against it.
+
+Difficulty
+  Relaxed   bots help you steer
+  Festival  you steer, bots follow
+  Legend    hot powder, more thieves, stronger rivals, less time
+
+Stars (story)
+  One for winning, one for keeping 70% of the powder, one for having a fifth of the time left.
+  Stars unlock hats.
+
 Playing with friends
-  Same Wi-Fi: one person clicks "Host a game" and reads out the address shown. The others type it and click Join.
-  Over the internet: the host must forward UDP port 24565, or everyone joins the same VPN
-  (Tailscale, ZeroTier and similar). Steam invites will replace this.
+  Same Wi-Fi: one person picks Play with friends, Create a room. The others see it under Open rooms, or type the room code.
+  Far away: everyone joins the same VPN (Tailscale, ZeroTier and similar) and types the code.
+  If a code doesn't work, the host can press "Try another code". Steam invites will replace this.
+  The game uses UDP ports 24565 and 24566. Windows may ask to allow it through the firewall: say yes.
 
 Windows may warn that the publisher is unknown, because this test build is not signed.
