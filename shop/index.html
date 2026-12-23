@@ -90,8 +90,7 @@ html{scroll-padding-top:72px}
 .card{border-radius:14px}
 .info{padding:10px 10px 12px;gap:5px}
 .info h3{font-size:16px;line-height:1.25}
-.info p{font-size:13px;line-height:1.5;flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;cursor:pointer}
-.info p.open{display:block}
+.info p{font-size:13px;line-height:1.5;flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .badges{gap:4px}.st,.tag{padding:2px 8px;border-radius:10px;line-height:1.4}
 .buy{flex-direction:column;align-items:stretch;gap:6px;margin-top:auto;padding-top:4px}
 .price{font-size:17px}.price.ask{font-size:17px}.add{width:100%}
@@ -151,9 +150,76 @@ pre{background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;
 .acts a,.acts button{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;border:0;font-weight:700;text-decoration:none;padding:0 14px}
 .wa{background:#1fa855;color:#fff}
 .wa.big{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;font-size:18px;font-weight:800;text-decoration:none;text-align:center;padding:0 16px}.em{background:var(--blue);color:#fff}.cp{background:var(--soft);color:var(--ink)!important;border:2px solid var(--line)!important}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0d1530;color:#fff;padding:12px 20px;border-radius:999px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{width:max-content;max-width:92vw;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0d1530;color:#fff;padding:12px 20px;border-radius:999px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- motion ---------- */
+.cover{overflow:hidden}
+.cover img{transform:scale(var(--cz,1)) translateY(var(--cy,0));transform-origin:50% 40%}
+.card{cursor:pointer;position:relative;transition:transform .25s ease-out,box-shadow .25s}
+.card .art{overflow:hidden}.card .art img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.see{all:unset;cursor:pointer}.see:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add,.cta,.go,.cartbtn,.lang,.filters button,.pnav button{transition:transform .15s ease-out,filter .15s}
+.add:active,.cta:active,.go:active,.cartbtn:active,.lang:active,.filters button:active,.pnav button:active{transform:scale(.94)}
+.card:active:not(:has(.add:active)){transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+.card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);box-shadow:0 18px 40px -14px var(--glow)}
+.card:hover .art img{transform:scale(1.07)}
+.cta:hover,.pnav button:hover{transform:scale(1.05)}}
+.fly{position:fixed;z-index:90;border-radius:14px;object-fit:cover;pointer-events:none;margin:0}
+
+/* scroll showcase, computers only */
+.show{display:none;background:#030617;color:#fff;position:relative}
+.stage{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
+.pan{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4vw;padding:0 5vw;opacity:0;visibility:hidden}
+.pan::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 60%,var(--glow),#0000 75%);opacity:.38}
+.pan>*{position:relative}
+.pan img{height:min(82vh,860px);width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;will-change:transform}
+.pan h2{font-size:clamp(34px,4.4vw,72px);font-weight:800;line-height:1.05;text-align:right}
+.pan p{font-size:17px;margin:0 0 14px;max-width:26em}
+.pan b{display:block;font-size:clamp(26px,2.6vw,40px);margin-bottom:18px}
+.pan button{border:0}
+.ticks{position:absolute;right:22px;top:50%;translate:0 -50%;display:grid;gap:10px}
+.ticks i{width:8px;height:8px;border-radius:9px;background:#ffffff50;transition:height .3s,background .3s}.ticks i.on{height:34px;background:#fff}
+@media(min-width:901px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.show{display:block}}
+
+/* product page */
+.pv{position:fixed;inset:var(--hh,60px) 0 0;z-index:15;overflow:auto;overscroll-behavior:contain;background:#030617;color:#fff;transition:--glow .5s}
+.pv::before{content:"";position:fixed;inset:var(--hh,60px) 0 0;background:radial-gradient(70% 60% at 35% 55%,var(--glow),#0000 75%);opacity:.42;pointer-events:none}
+.pin{position:relative;min-height:100%;max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;touch-action:pan-y}
+.pin>.art{background:none;aspect-ratio:4/5;height:min(calc(100vh - 130px),780px);max-width:46vw;border-radius:22px;overflow:hidden;view-transition-name:poster}
+.pin>.art img{user-select:none;-webkit-user-drag:none}
+.ptx{view-transition-name:ptext;display:grid;gap:14px;justify-items:start}
+.ptx h2{font-size:clamp(30px,4.6vw,60px);font-weight:800;line-height:1.08}
+.ptx p{margin:0;font-size:17px;max-width:34em}
+.ptx .price{font-size:clamp(28px,3vw,40px)}.ptx .price.ask{color:#ffd500}
+.ptx .add{min-height:54px;padding:0 34px;font-size:18px;background:var(--yel);color:#0d1530}.ptx .add:disabled{background:#8f98b3}
+.pnav{display:flex;gap:10px;align-items:center;margin-top:6px}
+.pnav button,.pclose{min-width:48px;height:48px;border-radius:99px;border:2px solid #ffffff70;background:#03061780;color:#fff;font-size:20px;line-height:1}
+.pnav span{font-size:15px;padding:0 6px;font-variant-numeric:tabular-nums}
+.pclose{position:absolute;right:max(5vw,16px);top:16px;z-index:2}
+@media(max-width:760px){
+.pin{grid-template-columns:1fr;gap:14px;padding-top:12px;align-content:start;justify-items:center}
+.pin>.art{height:min(44svh,440px);max-width:100%}
+.ptx{width:100%;gap:9px}.ptx p{font-size:15px}.ptx .add{width:100%;min-height:50px}.pnav{width:100%;justify-content:space-between;margin-top:2px}
+.ptx h2{font-size:26px}.ptx .price{font-size:26px}}
+html.lock{overflow:hidden}
+
+/* page changes */
+body>header{view-transition-name:bar}
+::view-transition-group(bar){z-index:5}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+html[data-vt=grid] .card{view-transition-name:var(--vn)}
+html[data-vt=next]::view-transition-old(poster),html[data-vt=next]::view-transition-old(ptext){animation:.32s ease-in both outL}
+html[data-vt=next]::view-transition-new(poster),html[data-vt=next]::view-transition-new(ptext){animation:.42s .08s cubic-bezier(.2,.8,.2,1) both inR}
+html[data-vt=prev]::view-transition-old(poster),html[data-vt=prev]::view-transition-old(ptext){animation:.32s ease-in both outR}
+html[data-vt=prev]::view-transition-new(poster),html[data-vt=prev]::view-transition-new(ptext){animation:.42s .08s cubic-bezier(.2,.8,.2,1) both inL}
+@keyframes outL{to{transform:translateX(-90px) scale(.9);opacity:0}}
+@keyframes inR{from{transform:translateX(140px) scale(.9);opacity:0}}
+@keyframes outR{to{transform:translateX(90px) scale(.9);opacity:0}}
+@keyframes inL{from{transform:translateX(-140px) scale(.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}.card:hover,.card:active{transform:none!important}}
 </style>
 </head>
 
@@ -188,6 +254,8 @@ pre{background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;
     <div class="grid" id="grid"></div>
   </div>
 </section>
+
+<section class="show" id="show" aria-hidden="true"></section>
 
 <section class="how band" id="how">
   <div class="wrap">
@@ -245,6 +313,8 @@ pre{background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;
   </div>
 </div>
 
+<section class="pv" id="pv" role="dialog" aria-modal="false" aria-labelledby="pvName" hidden></section>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script src="products.js"></script>
@@ -294,7 +364,7 @@ const T = {
   sendTitle:"Send your order", doneText:"Almost done: your order hasn't reached us yet. Tap the green button to open WhatsApp with your order already written, then press send in WhatsApp. We'll reply to confirm.",
   sendWa:"Send order on WhatsApp", copy:"Copy order", finish:"I've sent it — finish",
   sendNote:p=>`If WhatsApp doesn't open, copy the order and send it to ${p}.`,
-  added:n=>`${n} added to cart`, copied:"Order copied", thanks:"Thank you! We'll message you soon.",
+  added:n=>`${n} added to cart`, copied:"Order copied", see:"See this cube", addCart:"Add to cart", prev:"Previous", next:"Next", close:"Close", thanks:"Thank you! We'll message you soon.",
   msg:{order:"New order", date:"Date", sub:"Subtotal", total:"TOTAL", ship:"Shipping: paid at branch", name:"Name", phone:"Phone", courier:"Courier", prov:"Province", branch:"Branch / location", ask:"please advise", pay:"Payment", note:"Notes"}
  },
  lo:{
@@ -304,7 +374,7 @@ const T = {
   heroCta:"ເບິ່ງສິນຄ້າ", perk1:"ໂອນເງິນ ຫຼື ເກັບເງິນປາຍທາງ", perk2:"ຝາກສົ່ງຜ່ານ HAL ຫຼື ອານຸສິດ", perk3:"ກວດທຸກລູກກ່ອນສົ່ງ",
   shopTitle:"ສິນຄ້າ", search:"ຄົ້ນຫາສິນຄ້າ", all:"ທັງໝົດ", cubes:"ຣູບິກ", puzzles:"ປິດສະໜາອື່ນໆ", acc:"ອຸປະກອນເສີມ",
   ready:"ພ້ອມສົ່ງ", readyN:n=>`ພ້ອມສົ່ງ · ເຫຼືອ ${n} ລູກ`, pre:"ສັ່ງຈອງ", preD:d=>`ສັ່ງຈອງ · ${d} ມື້`, out:"ໝົດແລ້ວ", split:(a,b)=>`ພ້ອມສົ່ງ ${a} + ສັ່ງຈອງ ${b}`, maxed:"ມີໃນສະຕັອກເທົ່ານີ້", sheetFail:"",
-  best:"ຂາຍດີ", new:"ມາໃໝ່", pro:"ລະດັບແຂ່ງຂັນ", add:"ເພີ່ມ", ask:"ສອບຖາມລາຄາ", toConfirm:"ລໍຖ້າຢືນຢັນລາຄາ", plusAsk:"+ ສິນຄ້າທີ່ລໍຖ້າຢືນຢັນລາຄາ", noMatch:"ບໍ່ພົບສິນຄ້າ",
+  best:"ຂາຍດີ", new:"ມາໃໝ່", pro:"ລະດັບແຂ່ງຂັນ", add:"ເພີ່ມ", see:"ເບິ່ງສິນຄ້ານີ້", addCart:"ເພີ່ມໃສ່ກະຕ່າ", prev:"ກ່ອນໜ້າ", next:"ຕໍ່ໄປ", close:"ປິດ", ask:"ສອບຖາມລາຄາ", toConfirm:"ລໍຖ້າຢືນຢັນລາຄາ", plusAsk:"+ ສິນຄ້າທີ່ລໍຖ້າຢືນຢັນລາຄາ", noMatch:"ບໍ່ພົບສິນຄ້າ",
   howTitle:"ວິທີສັ່ງຊື້",
   steps:[["ເລືອກສິນຄ້າ","ກົດ “ເພີ່ມ” ທີ່ສິນຄ້າທີ່ມັກ. ປ່ຽນຈຳນວນໃນກະຕ່າໄດ້ຕະຫຼອດ."],
          ["ໃສ່ຂໍ້ມູນ","ຊື່, ເບີໂທ, ແຂວງ ແລະ ສາຂາ HAL ຫຼື ອານຸສິດ ທີ່ສະດວກຮັບເຄື່ອງ."],
@@ -366,6 +436,8 @@ function art(p){
   if(p.shape==="lube") return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="90" rx="22" ry="4" fill="#0002"/><rect x="44" y="6" width="12" height="20" rx="3" fill="#ff5800"/><rect x="36" y="22" width="28" height="10" rx="3" fill="#111827"/><rect x="30" y="30" width="40" height="60" rx="10" fill="#e8eef9" stroke="#111827" stroke-width="3"/><rect x="30" y="50" width="40" height="22" fill="#0046ad"/><text x="50" y="65" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Rubik,sans-serif">LUBE</text></svg>`;
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="88" rx="38" ry="5" fill="#0002"/><path d="M22 86 L30 58 H70 L78 86 Z" fill="#c41e3a"/><path d="M30 58 H70 L66 52 H34 Z" fill="#e85a72"/>${cube(3,["W","R","B"],20,50,30)}</svg>`;
 }
+const GLOWS = ["#ff6a1a","#1f7bff","#8b3dff","#12b8b0","#e0315f"];
+const glow = p => /^#[0-9a-f]{6}$/i.test(p.glow||"") ? p.glow : GLOWS[PRODUCTS.indexOf(p) % GLOWS.length];
 const tint = p => TINTS[PRODUCTS.indexOf(p) % TINTS.length];
 
 
@@ -410,11 +482,11 @@ function renderGrid(){
   const term = q.trim().toLowerCase();
   const list = PRODUCTS.filter(p => (cat==="all"||status(p).k===cat) && (!term || [pname(p),pdesc(p),p.en.name,p.lo&&p.lo.name].join(" ").toLowerCase().includes(term)));
   $("#grid").innerHTML = list.length ? list.map(p => `
-    <article class="card" style="--tint:${tint(p)}">
+    <article class="card" data-open="${esc(p.id)}" style="--tint:${tint(p)};--glow:${glow(p)};--vn:c${PRODUCTS.indexOf(p)}">
       <div class="art${p.photo?" pic":""}">${art(p)}</div>
       <div class="info">
         <div class="badges"><span class="st ${status(p).k}">${esc(stLabel(p))}</span>${p.tag?`<span class="tag">${esc(tagText(p))}</span>`:""}</div>
-        <h3>${esc(pname(p))}</h3><p>${esc(pdesc(p))}</p>
+        <h3><button class="see">${esc(pname(p))}</button></h3><p>${esc(pdesc(p))}</p>
         <div class="buy"><span class="price${p.price==null?" ask":""}">${esc(money(p))}</span><button class="add" data-add="${esc(p.id)}" aria-label="${esc(t("add")+" "+pname(p))}"${status(p).k==="out"?" disabled":""}>${esc(status(p).k==="out" ? t("out") : t("add"))}</button></div>
       </div>
     </article>`).join("") : `<div class="empty">${esc(t("noMatch"))} “${esc(q)}”</div>`;
@@ -437,14 +509,22 @@ function renderCart(){
   $("#tot").textContent = fmt(s) + (unpriced ? " " + t("plusAsk") : "");
   $("#checkout").disabled = !ids.length;
 }
-function renderAll(){ renderStatic(); renderFilters(); renderGrid(); renderCart(); }
+function renderAll(){ renderStatic(); renderFilters(); renderGrid(); renderCart(); renderShow(); if(cur) renderPv(); reveal(); }
 
 function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),1800); }
 
 $("#lang").addEventListener("click", () => { lang = lang==="lo" ? "en" : "lo"; store.set("cs-lang", lang); renderAll(); });
-$("#filters").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if(!b) return; cat = b.dataset.cat; store.set("cs-cat",cat); renderFilters(); renderGrid(); });
+$("#filters").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if(!b) return; cat = b.dataset.cat; store.set("cs-cat",cat); vt("grid", () => { renderFilters(); renderGrid(); }); });
 $("#q").addEventListener("input", e => { q = e.target.value; renderGrid(); });
-$("#grid").addEventListener("click", e => { const d = e.target.closest(".info p"); if(d) return d.classList.toggle("open"); const b = e.target.closest("[data-add]"); if(!b) return; const id=b.dataset.add; if((cart[id]||0) >= maxQty(byId(id))) return toast(t("maxed")); cart[id]=(cart[id]||0)+1; renderCart(); toast(t("added")(pname(byId(id)))); });
+function addToCart(id, from){
+  if((cart[id]||0) >= maxQty(byId(id))) return toast(t("maxed"));
+  cart[id]=(cart[id]||0)+1; renderCart(); toast(t("added")(pname(byId(id)))); fly(from);
+}
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"), c = e.target.closest("[data-open]");
+  if(b) return addToCart(b.dataset.add, c.querySelector(".art img"));
+  if(c && !e.target.closest(".add")) openPv(c.dataset.open);
+});
 $("#lines").addEventListener("click", e => {
   const inc=e.target.closest("[data-inc]"), dec=e.target.closest("[data-dec]");
   if(inc){ const id = inc.dataset.inc; if(cart[id] >= maxQty(byId(id))) toast(t("maxed")); else cart[id]++; }
@@ -463,7 +543,7 @@ $("#scrim").addEventListener("click", ()=>{ openCart(false); openModal(false); }
 $("#checkout").addEventListener("click", ()=>{ openCart(false); openModal(true); });
 $("#closeModal").addEventListener("click", ()=>openModal(false));
 $("#modal").addEventListener("click", e => { if(e.target.id==="modal") openModal(false); });
-document.addEventListener("keydown", e => { if(e.key==="Escape"){ openCart(false); openModal(false); } });
+document.addEventListener("keydown", e => { if(e.key==="Escape"){ if(cur && !document.querySelector("#cart.on,#modal.on")) closePv(); openCart(false); openModal(false); } });
 FIELDS.forEach(f => ["input","change"].forEach(ev => $("#"+f).addEventListener(ev, () => store.set("cs-details", Object.fromEntries(FIELDS.map(x=>[x,$("#"+x).value]))))));
 
 /* the order message is written in the language the customer is using */
@@ -549,7 +629,135 @@ async function loadSheet(){
   }catch(err){ console.warn("Could not load the stock sheet, using products.js", err); }
 }
 
+/* ---------- motion and product page ---------- */
+const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion:reduce)");
+let vtRun = 0;
+function vt(kind, fn){
+  if(!document.startViewTransition || calm.matches){ fn(); return Promise.resolve(); }
+  const run = ++vtRun; root.dataset.vt = kind;
+  const v = document.startViewTransition(fn); v.ready.catch(()=>{});
+  return v.finished.catch(()=>{}).then(() => { if(run === vtRun) delete root.dataset.vt; });
+}
+function fly(img){
+  const cartBtn = $("#openCart");
+  if(calm.matches) return;
+  cartBtn.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}], {duration:380, delay:img?520:0, easing:"ease-out"});
+  if(!img) return;
+  const a = img.getBoundingClientRect(), b = cartBtn.getBoundingClientRect(), c = img.cloneNode();
+  c.className = "fly"; c.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
+  document.body.append(c);
+  const x = b.left+b.width/2-a.left-a.width/2, y = b.top+b.height/2-a.top-a.height/2;
+  c.animate([{transform:"none",opacity:1},{transform:`translate(${x*.45}px,${y*.6-40}px) scale(.45)`,opacity:1,offset:.55},{transform:`translate(${x}px,${y}px) scale(.05)`,opacity:.3}], {duration:620, easing:"cubic-bezier(.4,0,.3,1)"}).finished.finally(() => c.remove());
+}
+
+/* product page: opens from a card, moves between cubes, phone Back button closes it */
+let cur = null, pushed = false, wheelAt = 0;
+const cardImg = id => { const c = [...document.querySelectorAll("[data-open]")].find(x => x.dataset.open === id); return c && c.querySelector(".art"); };
+const live = () => PRODUCTS;
+const setUrl = (id, push) => { try{ history[push?"pushState":"replaceState"]({}, "", id ? "#p/"+encodeURIComponent(id) : location.pathname+location.search); return true; }catch{ return false; } };
+function renderPv(){
+  const p = byId(cur); if(!p) return hidePv();
+  const i = live().indexOf(p), out = status(p).k === "out";
+  $("#pv").style.setProperty("--glow", glow(p));
+  $("#pv").innerHTML = `<div class="pin"><button class="pclose" data-close aria-label="${esc(t("close"))}">×</button>
+    <div class="art${p.photo?" pic":""}">${art(p).replace('loading="lazy"',"")}</div>
+    <div class="ptx"><div class="badges"><span class="st ${status(p).k}">${esc(stLabel(p))}</span>${p.tag?`<span class="tag">${esc(tagText(p))}</span>`:""}</div>
+      <h2 id="pvName">${esc(pname(p))}</h2><p>${esc(pdesc(p))}</p>
+      <span class="price${p.price==null?" ask":""}">${esc(money(p))}</span>
+      <button class="add" data-buy${out?" disabled":""}>${esc(out ? t("out") : t("addCart"))}</button>
+      ${live().length>1?`<div class="pnav"><button data-go="-1" aria-label="${esc(t("prev"))}">←</button><span>${i+1} / ${live().length}</span><button data-go="1" aria-label="${esc(t("next"))}">→</button></div>`:""}
+    </div></div>`;
+}
+function hidePv(){ cur = null; $("#pv").hidden = true; $("#pv").innerHTML = ""; root.classList.remove("lock"); }
+function openPv(id, push = true){
+  if(!byId(id) || cur) return;
+  const from = cardImg(id); if(from) from.style.viewTransitionName = "poster";
+  root.style.setProperty("--hh", $("header").offsetHeight + "px");
+  cur = id;
+  vt("open", () => { if(from) from.style.viewTransitionName = ""; if(cur !== id) return; renderPv(); $("#pv").hidden = false; $("#pv").scrollTop = 0; root.classList.add("lock"); $(".pclose").focus({preventScroll:true}); });
+  if(push) pushed = setUrl(id, true);
+}
+function closePv(fromBack = false){
+  if(!cur) return;
+  const id = cur; let to; cur = null;
+  vt("close", () => { if(cur) return; hidePv(); to = cardImg(id);
+    if(to){ const r = to.getBoundingClientRect(); if(r.bottom < 80 || r.top > innerHeight-80) to.scrollIntoView({block:"center"}); to.style.viewTransitionName = "poster"; to.closest(".card").querySelector(".see").focus({preventScroll:true}); }
+  }).then(() => { if(to) to.style.viewTransitionName = ""; });
+  if(!fromBack){ if(pushed) history.back(); else setUrl(null, false); }
+  pushed = false;
+}
+function stepPv(d){
+  const l = live(), i = l.findIndex(p => p.id === cur); if(l.length < 2) return;
+  const n = l[(i+d+l.length)%l.length];
+  cur = n.id;
+  vt(d > 0 ? "next" : "prev", () => { if(!cur) return; renderPv(); $("#pv").scrollTop = 0; });
+  setUrl(n.id, false);
+}
+$("#pv").addEventListener("click", e => {
+  const go = e.target.closest("[data-go]");
+  if(go){ const d = +go.dataset.go; stepPv(d); }
+  else if(e.target.closest("[data-close]")) closePv();
+  else if(e.target.closest("[data-buy]")) addToCart(cur, $("#pv .art img"));
+});
+document.addEventListener("keydown", e => { if(cur && !document.querySelector("#cart.on,#modal.on")){ if(e.key==="ArrowRight") stepPv(1); if(e.key==="ArrowLeft") stepPv(-1); } });
+$("#pv").addEventListener("wheel", e => {
+  const v = $("#pv"); if(v.scrollHeight > v.clientHeight + 4 || Math.abs(e.deltaY) < 12 || Date.now() - wheelAt < 750) return;
+  wheelAt = Date.now(); stepPv(e.deltaY > 0 ? 1 : -1);
+}, {passive:true});
+let sx = 0, sy = 0;
+$("#pv").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+$("#pv").addEventListener("touchend", e => { const x = e.changedTouches[0].clientX - sx, y = e.changedTouches[0].clientY - sy; if(Math.abs(x) > 50 && Math.abs(x) > Math.abs(y)*1.5) stepPv(x < 0 ? 1 : -1); }, {passive:true});
+$("header").addEventListener("click", e => { if(cur && e.target.closest("a")){ hidePv(); pushed = false; } });
+addEventListener("popstate", () => { const m = location.hash.match(/^#p\/(.+)/); if(!m) closePv(true); else if(!cur){ openPv(decodeURIComponent(m[1]), false); } });
+
+/* cards lean toward the mouse */
+$("#grid").addEventListener("pointermove", e => {
+  if(e.pointerType !== "mouse" || calm.matches) return; const c = e.target.closest(".card"); if(!c) return;
+  const r = c.getBoundingClientRect(); c.style.setProperty("--ry", ((e.clientX-r.left)/r.width-.5)*9+"deg"); c.style.setProperty("--rx", (.5-(e.clientY-r.top)/r.height)*7+"deg");
+});
+
+/* things rise into place the first time they are scrolled to */
+const seen = new Set();
+const riseIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.filter(x => x.isIntersecting).forEach((x,i) => {
+  riseIO.unobserve(x.target); const k = x.target.dataset.open || x.target.textContent; if(seen.has(k)) return; seen.add(k);
+  if(!calm.matches) x.target.animate([{opacity:0,transform:"translateY(46px) scale(.94)"},{opacity:1,transform:"none"}], {duration:560, delay:i*90, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"});
+})) : null;
+function reveal(){ if(riseIO) document.querySelectorAll("#grid .card,#steps>div").forEach(el => riseIO.observe(el)); }
+
+/* computer: each cube grows as you scroll */
+function renderShow(){
+  const l = live().filter(p => p.photo);
+  $("#show").style.height = `calc(${l.length} * 110vh + 100vh)`;
+  $("#show").innerHTML = l.length ? `<div class="stage">${l.map(p => `<div class="pan" style="--glow:${glow(p)}"><h2>${esc(pname(p))}</h2><img src="${esc(p.photo)}" alt="" loading="lazy"><div><p>${esc(pdesc(p))}</p><b>${esc(money(p))}</b><button class="cta" tabindex="-1" data-see="${esc(p.id)}">${esc(t("see"))}</button></div></div>`).join("")}<div class="ticks">${l.map(()=>"<i></i>").join("")}</div></div>` : "";
+  frame();
+}
+$("#show").addEventListener("click", e => { const b = e.target.closest("[data-see]"); if(b) openPv(b.dataset.see); });
+const clamp = v => Math.min(1, Math.max(0, v)), ease = v => 1-(1-v)**3;
+let ticking = false;
+function frame(){
+  ticking = false; if(calm.matches) return;
+  const cov = $(".cover"), h = cov.offsetHeight, y = scrollY;
+  if(y <= h + 80){ const k = clamp(y/h); cov.style.setProperty("--cz", (1+k*.16).toFixed(4)); cov.style.setProperty("--cy", (k*5).toFixed(2)+"%"); }
+  const sh = $("#show"); if(!sh.offsetHeight) return;
+  const r = sh.getBoundingClientRect(); if(r.top > innerHeight || r.bottom < 0) return;
+  const pans = sh.querySelectorAll(".pan"), n = pans.length, pos = clamp((innerHeight*.6 - r.top)/(r.height - innerHeight*.4)) * n;
+  pans.forEach((el,i) => {
+    const v = pos - i, last = i === n-1, inn = ease(clamp(v/.45)), out = last ? 0 : clamp((v-.82)/.18), on = v > 0 && out < 1;
+    el.style.visibility = on ? "visible" : "hidden"; el.style.pointerEvents = v > .2 && out < .5 ? "auto" : "none";
+    if(!on) return;
+    const op = clamp(v/.15)*(1-out); el.style.opacity = op;
+    el.children[1].style.transform = `scale(${(.35+.65*inn+out*.35).toFixed(4)})`;
+    el.children[0].style.transform = `translateX(${((1-inn)*160).toFixed(1)}px)`;
+    el.children[2].style.transform = `translateX(${((inn-1)*160).toFixed(1)}px)`;
+    el.children[0].style.opacity = el.children[2].style.opacity = clamp((v-.12)/.25);
+  });
+  const at = Math.min(n-1, Math.max(0, Math.floor(pos))); sh.querySelectorAll(".ticks i").forEach((d,i) => d.classList.toggle("on", i===at));
+}
+const tick = () => { if(!ticking){ ticking = true; requestAnimationFrame(frame); } };
+addEventListener("scroll", tick, {passive:true}); addEventListener("resize", tick);
+
 renderAll();
+{ const m = location.hash.match(/^#p\/(.+)/); if(m) openPv(decodeURIComponent(m[1]), false); }
 loadSheet();
 }
 </script>

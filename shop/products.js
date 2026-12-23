@@ -65,6 +65,7 @@ window.SHOPDATA = {
   products: [
     {
       id: "swift-block-3x3",
+      glow: "#ff6a1a",      // colour of the light behind this cube
       photo: "images/swift-block-3x3-v3.jpg",
       price: 219000,
       stock: 0,              // in transit from China (see the Website tab in the Google Sheet)
@@ -77,6 +78,7 @@ window.SHOPDATA = {
     },
     {
       id: "gan-356-me",
+      glow: "#1f7bff",      // colour of the light behind this cube
       photo: "images/gan-356-me-v3.jpg",
       price: 449000,
       stock: 0,              // in transit from China
@@ -90,6 +92,7 @@ window.SHOPDATA = {
     },
     {
       id: "swift-block-super-maglev",
+      glow: "#8b3dff",      // colour of the light behind this cube
       photo: "images/swift-block-super-maglev-v3.jpg",
       price: 499000,
       stock: 0,              // ordered, not arrived yet
@@ -103,6 +106,7 @@ window.SHOPDATA = {
     },
     {
       id: "gan-v100-maglev-uv",
+      glow: "#12b8b0",      // colour of the light behind this cube
       photo: "images/gan-v100-v3.jpg",
       price: 799000,
       stock: 0,
