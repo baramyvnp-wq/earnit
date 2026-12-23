@@ -65,7 +65,7 @@ window.SHOPDATA = {
   products: [
     {
       id: "swift-block-3x3",
-      photo: "images/swift-block-3x3-v2.jpg",
+      photo: "images/swift-block-3x3-v3.jpg",
       price: 219000,
       stock: 0,              // in transit from China (see the Website tab in the Google Sheet)
       preorder: "7-15",
@@ -77,7 +77,7 @@ window.SHOPDATA = {
     },
     {
       id: "gan-356-me",
-      photo: "images/gan-356-me-v2.jpg",
+      photo: "images/gan-356-me-v3.jpg",
       price: 449000,
       stock: 0,              // in transit from China
       preorder: "7-15",
@@ -90,7 +90,7 @@ window.SHOPDATA = {
     },
     {
       id: "swift-block-super-maglev",
-      photo: "images/swift-block-super-maglev-v2.jpg",
+      photo: "images/swift-block-super-maglev-v3.jpg",
       price: null,
       stock: 0,              // ordered, not arrived yet
       preorder: "7-15",
@@ -100,6 +100,19 @@ window.SHOPDATA = {
             desc: "Magnetic levitation (maglev) speed cube for an extra-light, smooth racing feel." },
       lo: { name: "Swift Block 3×3 Super Maglev",
             desc: "ຣູບິກສະປີດລະບົບແມ່ເຫຼັກລອຍ (Maglev) ໝຸນເບົາ ແລະ ລື່ນເປັນພິເສດ ສຳລັບການແຂ່ງ." }
+    },
+    {
+      id: "gan-v100-maglev-uv",
+      photo: "images/gan-v100-v3.jpg",
+      price: null,           // not decided yet: shows "Ask for price"
+      stock: 0,
+      preorder: "7-15",
+      faces: ["W", "R", "B"],
+      tag: "new",
+      en: { name: "GAN V100 Maglev UV",
+            desc: "GAN's V100 3×3 speed cube with magnetic levitation (maglev), UV version." },
+      lo: { name: "GAN V100 Maglev UV",
+            desc: "ຣູບິກສະປີດ 3×3 ລຸ້ນ V100 ຈາກ GAN ລະບົບແມ່ເຫຼັກລອຍ (Maglev) ລຸ້ນ UV." }
     }
   ]
 };
