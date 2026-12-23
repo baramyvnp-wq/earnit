@@ -91,7 +91,7 @@ window.SHOPDATA = {
     {
       id: "swift-block-super-maglev",
       photo: "images/swift-block-super-maglev-v3.jpg",
-      price: null,
+      price: 499000,
       stock: 0,              // ordered, not arrived yet
       preorder: "7-15",
       faces: ["Y", "G", "O"],
@@ -104,7 +104,7 @@ window.SHOPDATA = {
     {
       id: "gan-v100-maglev-uv",
       photo: "images/gan-v100-v3.jpg",
-      price: null,           // not decided yet: shows "Ask for price"
+      price: 799000,
       stock: 0,
       preorder: "7-15",
       faces: ["W", "R", "B"],
