@@ -51,7 +51,7 @@
 window.SHOPDATA = {
 
   shop: {
-    name: { en: "Cube Shop", lo: "ຮ້ານຣູບິກ" },   // change when the shop has a name
+    name: { en: "Not_mejame", lo: "Not_mejame" },
     whatsapp: "8562096634557",                    // digits only, starting with 856
     phoneDisplay: "+856 20 96 634 557",
     tiktok: "",                                   // e.g. "@yourshop"

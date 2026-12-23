@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cube shop</title>
+<title>Not_mejame | Speedcube Store Laos</title>
+<link rel="icon" href="images/logo.png">
+<meta property="og:title" content="Not_mejame | Speedcube Store Laos">
+<meta property="og:description" content="ຣູບິກສະປີດ ສົ່ງທົ່ວລາວ">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://baramyvnp-wq.github.io/earnit/shop/">
+<meta property="og:image" content="https://baramyvnp-wq.github.io/earnit/shop/images/share.jpg">
 <meta name="claude:search" content="An online shop for magnetic 3×3 speed cubes such as Swift Block and GAN, in Lao and English with prices in Lao kip. Customers browse products by category, add them to a cart, choose a courier branch for delivery and send the order to the shop on WhatsApp. Bright cube-blue storefront with drawn isometric cubes, like a small e-commerce store.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+Lao:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b1224);--ink:light-dark(#0d1530,#eef2ff);--soft:light-dark(#f2f5fc,#141d36);--line:light-dark(#dfe5f2,#26314f);--mute:light-dark(#4a5578,#a9b3d1);
---blue:#0046ad;--deep:light-dark(#0046ad,#0a2a6b);--yel:#ffd500;--red:#c41e3a;--grn:#009b48;--org:#ff5800}
+--blue:#0046ad;--deep:#030726;--yel:#ffd500;--red:#c41e3a;--grn:#009b48;--org:#ff5800}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -27,6 +33,7 @@ button{cursor:pointer}
 /* nav */
 header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
 header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo img{width:36px;height:36px;border-radius:50%}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none}
 nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
 nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
@@ -36,15 +43,19 @@ nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:unde
 .cartbtn b{background:#0d1530;color:#fff;border-radius:999px;padding:0 8px;font-size:14px}
 
 /* hero */
-.hero{background:var(--deep);color:#fff;padding-top:clamp(20px,3vw,40px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-.hero p{font-size:17px;max-width:34em;opacity:.92}
-.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--yel);color:#0d1530;font-weight:700;text-decoration:none;margin-top:8px}
-.perks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px}
+.hero{background:var(--deep);color:#fff}
+.cover{display:block;background:var(--deep)}
+.cover img{display:block;width:100%;height:auto;max-width:1920px;margin:0 auto}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding-block:20px 26px}
+.introbox{padding-inline:max(5vw,16px)}
+@media(min-width:1921px){.cover img{mask-image:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000)}}
+.hero h1{font-size:clamp(22px,2.6vw,32px);font-weight:800;line-height:1.35}
+.hero p{font-size:16px;max-width:52em;opacity:.92;margin:4px 0 0}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--yel);color:#0d1530;font-weight:700;text-decoration:none}
+.perks{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;grid-column:1/-1}
 .perks span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--yel);margin-right:8px}
-.hero svg{width:100%;height:auto;max-height:440px}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:280px;order:-1}}
+@media(max-width:760px){.intro{grid-template-columns:1fr;gap:12px;padding-top:14px}.cta{justify-self:start}}
+@media(max-width:600px){header{padding-block:8px}header nav,.intro p{display:none}header .wrap{flex-wrap:nowrap;gap:8px}.logo{font-size:18px;gap:8px;margin-right:auto}.lang,.cartbtn{padding:0 12px;white-space:nowrap}.intro .cta{justify-self:stretch;justify-content:center}.perks{font-size:14px;gap:4px 16px}}
 
 /* shop */
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:22px}
@@ -74,7 +85,7 @@ nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:unde
 .add:hover{filter:brightness(1.12)}
 /* phones and small tablets: always two products side by side */
 @media(max-width:760px){
-html{scroll-padding-top:116px}
+html{scroll-padding-top:72px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{border-radius:14px}
 .info{padding:10px 10px 12px;gap:5px}
@@ -148,23 +159,23 @@ pre{background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top"><svg width="30" height="30" viewBox="-1 -1 2 2" id="logoCube"></svg><span id="shopName"></span></a>
+    <a class="logo" href="#top"><img src="images/logo.png" width="36" height="36" alt=""><span id="shopName"></span></a>
     <nav><a href="#shop" data-t="navShop"></a><a href="#how" data-t="navHow"></a><a href="#contact" data-t="navContact"></a></nav>
     <button class="lang" id="lang" aria-label="Switch language / ປ່ຽນພາສາ"></button>
     <button class="cartbtn" id="openCart"><span data-t="cart"></span> <b id="count">0</b></button>
   </div>
 </header>
 
-<section class="hero band" id="top">
-  <div class="wrap">
-    <div>
-      <h1 data-t="heroTitle"></h1>
-      <p data-t="heroText"></p>
-      <a class="cta" href="#shop" data-t="heroCta"></a>
-      <div class="perks"><span data-t="perk1"></span><span data-t="perk2"></span><span data-t="perk3"></span></div>
-    </div>
-    <svg id="heroArt" viewBox="0 0 520 440" role="img" aria-label="3×3"></svg>
-  </div>
+<section class="hero" id="top">
+  <picture class="cover">
+    <source media="(max-width:600px)" srcset="images/cover-phone.jpg" width="1080" height="1230">
+    <img src="images/cover-wide.jpg" width="1920" height="640" alt="Not_mejame, speedcube store, Laos">
+  </picture>
+  <div class="introbox"><div class="wrap intro">
+    <div><h1 data-t="heroTitle"></h1><p data-t="heroText"></p></div>
+    <a class="cta" href="#shop" data-t="heroCta"></a>
+    <div class="perks"><span data-t="perk1"></span><span data-t="perk2"></span><span data-t="perk3"></span></div>
+  </div></div>
 </section>
 
 <section class="band" id="shop">
@@ -357,8 +368,6 @@ function art(p){
 }
 const tint = p => TINTS[PRODUCTS.indexOf(p) % TINTS.length];
 
-$("#logoCube").innerHTML = cube(3, ["Y","R","B"], .95);
-$("#heroArt").innerHTML = `<ellipse cx="290" cy="400" rx="190" ry="22" fill="#00000040"/><circle cx="300" cy="210" r="180" fill="#ffffff10"/>${cube(3,["Y","G","O"],70,430,290)}${cube(3,["W","B","R"],58,105,320)}${cube(3,["W","R","B"],150,280,215)}`;
 
 /* state */
 const cats = ["all","ready","pre"];
@@ -380,7 +389,7 @@ function renderStatic(){
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   $("#lang").textContent = lang === "lo" ? "English" : "ລາວ";
   $("#shopName").textContent = SHOP.name[lang];
-  document.title = SHOP.name[lang];
+  document.title = SHOP.name[lang] + " | Speedcube Store Laos";
   $("#copy").textContent = `© ${new Date().getFullYear()} ${SHOP.name[lang]}`;
   $("#q").placeholder = t("search"); $("#q").setAttribute("aria-label", t("search"));
   $("#steps").innerHTML = t("steps").map(([h,p],i) => `<div><b>${i+1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
