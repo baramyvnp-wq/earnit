@@ -387,7 +387,7 @@ let lastOrder = null;
 function renderStatic(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
-  $("#lang").textContent = lang === "lo" ? "English" : "ລາວ";
+  $("#lang").textContent = lang === "lo" ? "EN" : "ລາວ";
   $("#shopName").textContent = SHOP.name[lang];
   document.title = SHOP.name[lang] + " | Speedcube Store Laos";
   $("#copy").textContent = `© ${new Date().getFullYear()} ${SHOP.name[lang]}`;
