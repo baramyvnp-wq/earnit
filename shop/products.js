@@ -23,8 +23,8 @@
                            ຈຳນວນທີ່ມີໃນຮ້ານ: ສະແດງ "ພ້ອມສົ່ງ · ເຫຼືອ 5 ລູກ"
       stock: "",         ← ready to ship, without showing a number / ພ້ອມສົ່ງ ບໍ່ສະແດງຈຳນວນ
       stock: 0,          ← none in the shop / ບໍ່ມີໃນຮ້ານ
-      preorder: "7-15",  ← with stock 0: "Pre-order · arrives in 7-15 days"
-                           ເມື່ອ stock ເປັນ 0: "ສັ່ງຈອງ · ໄດ້ຮັບພາຍໃນ 7-15 ມື້"
+      preorder: "7-15",  ← with stock 0: "Pre-order · 7-15 days"
+                           ເມື່ອ stock ເປັນ 0: "ສັ່ງຈອງ · 7-15 ມື້"
       preorder: "",      ← with stock 0: "Sold out", customers cannot add it
                            ເມື່ອ stock ເປັນ 0: "ໝົດແລ້ວ" ລູກຄ້າເພີ່ມໃສ່ກະຕ່າບໍ່ໄດ້
 
@@ -70,9 +70,9 @@ window.SHOPDATA = {
       stock: 0,              // in transit from China (see the Website tab in the Google Sheet)
       preorder: "7-15",
       faces: ["W", "R", "G"],
-      en: { name: "Swift Block 3×3",
+      en: { name: "Swift Block 355S",
             desc: "Magnetic 3×3 that turns smoothly and easily. A great first speed cube for beginners and kids." },
-      lo: { name: "Swift Block 3×3",
+      lo: { name: "Swift Block 355S",
             desc: "ຣູບິກ 3×3 ແມ່ເຫຼັກ ໝຸນລື່ນ ແລະ ງ່າຍ. ເໝາະເປັນຣູບິກສະປີດລູກທຳອິດ ສຳລັບມືໃໝ່ ແລະ ເດັກນ້ອຍ." }
     },
     {

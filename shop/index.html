@@ -72,6 +72,19 @@ nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:unde
 .price{font-size:21px;font-weight:800}
 .add{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700}
 .add:hover{filter:brightness(1.12)}
+/* phones and small tablets: always two products side by side */
+@media(max-width:760px){
+html{scroll-padding-top:116px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border-radius:14px}
+.info{padding:10px 10px 12px;gap:5px}
+.info h3{font-size:16px;line-height:1.25}
+.info p{font-size:13px;line-height:1.5;flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;cursor:pointer}
+.info p.open{display:block}
+.badges{gap:4px}.st,.tag{padding:2px 8px;border-radius:10px;line-height:1.4}
+.buy{flex-wrap:wrap;gap:4px 6px;margin-top:auto;padding-top:4px}
+.price{font-size:17px}.price.ask{font-size:14px}.add{padding:0 13px;flex:1 0 auto}
+}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 
@@ -252,7 +265,7 @@ const T = {
   heroText:"Magnetic 3×3 speed cubes from Swift Block and GAN, for beginners and racers. Fill your cart and send us your order on WhatsApp in under a minute.",
   heroCta:"Browse the shop", perk1:"Bank transfer or cash on delivery", perk2:"Shipped with HAL or Anousith", perk3:"Every cube checked before it ships",
   shopTitle:"Shop", search:"Search products", all:"All", cubes:"Cubes", puzzles:"Other puzzles", acc:"Accessories",
-  ready:"Ready to ship", readyN:n=>`Ready to ship · ${n} in stock`, pre:"Pre-order", preD:d=>`Pre-order · arrives in ${d} days`, out:"Sold out", split:(a,b)=>`${a} ready to ship + ${b} pre-order`, maxed:"That's all we have in stock right now", sheetFail:"",
+  ready:"Ready to ship", readyN:n=>`Ready to ship · ${n} in stock`, pre:"Pre-order", preD:d=>`Pre-order · ${d} days`, out:"Sold out", split:(a,b)=>`${a} ready to ship + ${b} pre-order`, maxed:"That's all we have in stock right now", sheetFail:"",
   best:"Best seller", new:"New", pro:"Competition grade", add:"Add", ask:"Ask for price", toConfirm:"price to confirm", plusAsk:"+ items with price to confirm", noMatch:"No products match",
   howTitle:"How ordering works",
   steps:[["Fill your cart","Tap “Add” on what you like. Change quantities in the cart any time."],
@@ -279,7 +292,7 @@ const T = {
   heroText:"ຣູບິກ 3×3 ແມ່ເຫຼັກ ຈາກ Swift Block ແລະ GAN ສຳລັບມືໃໝ່ ແລະ ນັກແຂ່ງ. ເລືອກໃສ່ກະຕ່າ ແລ້ວສົ່ງອໍເດີຫາພວກເຮົາທາງ WhatsApp ພາຍໃນນາທີດຽວ.",
   heroCta:"ເບິ່ງສິນຄ້າ", perk1:"ໂອນເງິນ ຫຼື ເກັບເງິນປາຍທາງ", perk2:"ຝາກສົ່ງຜ່ານ HAL ຫຼື ອານຸສິດ", perk3:"ກວດທຸກລູກກ່ອນສົ່ງ",
   shopTitle:"ສິນຄ້າ", search:"ຄົ້ນຫາສິນຄ້າ", all:"ທັງໝົດ", cubes:"ຣູບິກ", puzzles:"ປິດສະໜາອື່ນໆ", acc:"ອຸປະກອນເສີມ",
-  ready:"ພ້ອມສົ່ງ", readyN:n=>`ພ້ອມສົ່ງ · ເຫຼືອ ${n} ລູກ`, pre:"ສັ່ງຈອງ", preD:d=>`ສັ່ງຈອງ · ໄດ້ຮັບພາຍໃນ ${d} ມື້`, out:"ໝົດແລ້ວ", split:(a,b)=>`ພ້ອມສົ່ງ ${a} + ສັ່ງຈອງ ${b}`, maxed:"ມີໃນສະຕັອກເທົ່ານີ້", sheetFail:"",
+  ready:"ພ້ອມສົ່ງ", readyN:n=>`ພ້ອມສົ່ງ · ເຫຼືອ ${n} ລູກ`, pre:"ສັ່ງຈອງ", preD:d=>`ສັ່ງຈອງ · ${d} ມື້`, out:"ໝົດແລ້ວ", split:(a,b)=>`ພ້ອມສົ່ງ ${a} + ສັ່ງຈອງ ${b}`, maxed:"ມີໃນສະຕັອກເທົ່ານີ້", sheetFail:"",
   best:"ຂາຍດີ", new:"ມາໃໝ່", pro:"ລະດັບແຂ່ງຂັນ", add:"ເພີ່ມ", ask:"ສອບຖາມລາຄາ", toConfirm:"ລໍຖ້າຢືນຢັນລາຄາ", plusAsk:"+ ສິນຄ້າທີ່ລໍຖ້າຢືນຢັນລາຄາ", noMatch:"ບໍ່ພົບສິນຄ້າ",
   howTitle:"ວິທີສັ່ງຊື້",
   steps:[["ເລືອກສິນຄ້າ","ກົດ “ເພີ່ມ” ທີ່ສິນຄ້າທີ່ມັກ. ປ່ຽນຈຳນວນໃນກະຕ່າໄດ້ຕະຫຼອດ."],
@@ -422,7 +435,7 @@ function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add(
 $("#lang").addEventListener("click", () => { lang = lang==="lo" ? "en" : "lo"; store.set("cs-lang", lang); renderAll(); });
 $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if(!b) return; cat = b.dataset.cat; store.set("cs-cat",cat); renderFilters(); renderGrid(); });
 $("#q").addEventListener("input", e => { q = e.target.value; renderGrid(); });
-$("#grid").addEventListener("click", e => { const b = e.target.closest("[data-add]"); if(!b) return; const id=b.dataset.add; if((cart[id]||0) >= maxQty(byId(id))) return toast(t("maxed")); cart[id]=(cart[id]||0)+1; renderCart(); toast(t("added")(pname(byId(id)))); });
+$("#grid").addEventListener("click", e => { const d = e.target.closest(".info p"); if(d) return d.classList.toggle("open"); const b = e.target.closest("[data-add]"); if(!b) return; const id=b.dataset.add; if((cart[id]||0) >= maxQty(byId(id))) return toast(t("maxed")); cart[id]=(cart[id]||0)+1; renderCart(); toast(t("added")(pname(byId(id)))); });
 $("#lines").addEventListener("click", e => {
   const inc=e.target.closest("[data-inc]"), dec=e.target.closest("[data-dec]");
   if(inc){ const id = inc.dataset.inc; if(cart[id] >= maxQty(byId(id))) toast(t("maxed")); else cart[id]++; }
