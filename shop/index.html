@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://baramyvnp-wq.github.io/earnit/shop/">
 <meta property="og:image" content="https://baramyvnp-wq.github.io/earnit/shop/images/share-v2.jpg">
-<meta name="claude:search" content="An online shop for magnetic 3×3 speed cubes such as Swift Block and GAN, in Lao and English with prices in Lao kip. Customers browse products by category, add them to a cart, choose a courier branch for delivery and send the order to the shop on WhatsApp. Black storefront with yellow buttons and product posters; it opens with a 3D cube that shuffles and solves itself.">
+<meta name="claude:search" content="An online shop for magnetic 3×3 speed cubes such as Swift Block and GAN, in Lao and English with prices in Lao kip. Customers browse products by category, add them to a cart, choose a courier branch for delivery and send the order to the shop on WhatsApp. Black storefront with yellow buttons and product posters; the cover has a 3D cube that shuffles and solves itself, and a Learn page teaches cube moves on a cube you can turn.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+Lao:wght@400;500;700;800&display=swap">
 <style>
@@ -222,107 +222,61 @@ html[data-vt=prev]::view-transition-new(poster),html[data-vt=prev]::view-transit
 @keyframes inL{from{transform:translateX(-140px) scale(.9);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}.card:hover,.card:active{transform:none!important}}
 
-/* ---------- opening: a cube that shuffles and solves itself ---------- */
-#intro{display:none}
-html.opening{overflow:hidden}
-html.opening #intro{display:block;position:fixed;inset:0;z-index:100;background:radial-gradient(70% 45% at 50% 46%,#5a2400,#0000 75%),#050505;color:#fff;transition:opacity .45s ease-in;cursor:pointer}
-#intro.bye{opacity:0;pointer-events:none}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%}
-#intro div{position:absolute;inset:auto 16px max(9vh,56px);text-align:center;transition:opacity .2s}
-#intro.bye div{opacity:0}
-#intro strong{display:block;font-size:clamp(38px,7vw,76px);font-weight:800;line-height:1.1}
-#intro strong i{font-style:normal;color:#ff7a1a}
-#intro span{font-size:15px;opacity:.85}
-#intro button{position:absolute;right:16px;top:16px;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid #ffffff70;background:#0006;color:#fff;font-weight:700}
+/* ---------- live cube on the cover ---------- */
+.cover{position:relative}
+.cover canvas{position:absolute;left:74.4%;top:52.2%;width:50%;aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--cz,1));cursor:grab;touch-action:pan-y}
+.cover canvas:active,.play canvas:active{cursor:grabbing}
+@media(max-width:600px){.cover canvas{left:50.3%;top:70%;width:94%}}
+@media(min-width:1921px){.cover canvas{width:960px;left:calc(50% + 468px)}}
+
+/* menu row under the top bar on phones */
+.sub{display:none;background:var(--deep);color:#fff;border-top:1px solid #ffffff1f}
+.sub a{flex:1;display:grid;place-items:center;min-height:44px;text-decoration:none;font-size:15px;white-space:nowrap}
+.sub a:active{background:#ffffff1a}
+@media(max-width:600px){.sub{display:flex}}
+
+/* ---------- learn page ---------- */
+.pg{position:fixed;inset:var(--hh,60px) 0 0;z-index:16;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink)}
+.pg .wrap{position:relative}
+.ltop{background:#070707;color:#fff;padding:22px max(5vw,16px) 30px}
+.ltop .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center}
+.ltop h2{font-size:clamp(30px,4.6vw,56px);font-weight:800;padding-right:60px}
+.ltop p{font-size:17px;max-width:34em;margin:12px 0 0}
+.play canvas{display:block;width:min(100%,400px);aspect-ratio:1;margin:0 auto;touch-action:pan-y;cursor:grab}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:440px;margin:0 auto}
+.keys button{min-height:46px;border:2px solid #ffffff4d;border-radius:12px;background:#ffffff14;color:#fff;font-weight:700;font-size:17px;transition:transform .12s}
+.keys button:active{transform:scale(.92);background:#ffffff33}
+.keys .wide{grid-column:span 3;background:var(--yel);color:#0d1530;border-color:var(--yel);font-size:15px}
+.les{padding:34px max(5vw,16px) 8px}
+.les h3{font-size:clamp(24px,2.8vw,34px);margin-bottom:6px}
+.les .wrap>p{margin:0 0 18px;color:var(--mute);max-width:46em}
+.ls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.ls li{background:var(--soft);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.ls b{font-size:18px;line-height:1.3}.ls span{font-size:15px;line-height:1.6}
+.ls button{margin-top:auto;min-height:44px;padding:6px 14px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;letter-spacing:.02em;text-align:left}
+.soon{margin:34px max(5vw,16px) 48px}.soon .wrap{background:var(--yel);color:#0d1530;border-radius:20px;padding:22px}
+.soon h3{font-size:24px;margin-bottom:6px}.soon p{margin:0 0 14px}
+.soon a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:#0d1530;color:#fff;text-decoration:none;font-weight:700}
+@media(max-width:760px){.ltop .wrap{grid-template-columns:1fr}.play canvas{width:min(78vw,300px)}.ltop p{font-size:15px}}
 </style>
 </head>
-<section id="intro" aria-label="Not_mejame"><canvas></canvas><button type="button">ຂ້າມ / Skip</button><div><strong>Not<i>_</i>mejame</strong><span>Speedcube Store, Laos</span></div></section>
-<script>
-/* Opening cube. Plays once per visit; not on links to one product, nor when the phone asks for less motion.
-   To turn it off, change true to false on the next line. */
-if(true) (() => {
-  const root = document.documentElement, box = document.getElementById("intro"), cv = box.querySelector("canvas"), g = cv.getContext("2d");
-  let seen = false; try{ seen = sessionStorage.getItem("cs-intro"); sessionStorage.setItem("cs-intro","1"); }catch{}
-  if(!g || seen || location.hash || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  root.classList.add("opening");
-  const SHUF = 115, SOLVE = 145, WAIT = 220, HOLD = 380, OUT = 450;
-  /* pieces: position, and the colour on each of six sides (white up, red front, blue right) */
-  const N = [[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[1,0,0],[-1,0,0]], C = ["#f7f7f7","#ffd500","#d3122a","#ff6a00","#1766d6","#0aa14b"];
-  const P = [];
-  for(let x=-1;x<2;x++) for(let y=-1;y<2;y++) for(let z=-1;z<2;z++) if(x||y||z)
-    P.push({p:[x,y,z], f:N.map((n,i) => ({n, c: n[0]*x+n[1]*y+n[2]*z === 1 ? C[i] : null}))});
-  const rot = (v,a,t) => { const c=Math.cos(t), s=Math.sin(t), i=(a+1)%3, j=(a+2)%3, r=[...v]; r[i]=v[i]*c-v[j]*s; r[j]=v[i]*s+v[j]*c; return r; };
-  /* random shuffle, never the same side twice in a row; solving is the shuffle played backwards */
-  const mv = []; let la = -1;
-  while(mv.length < 9){ const a = Math.random()*3|0; if(a === la) continue; la = a; mv.push([a, Math.random()<.5?-1:1, Math.random()<.5?-1:1]); }
-  const plan = []; let at = 350;
-  for(const m of mv){ plan.push({m, at, d:SHUF}); at += SHUF; }
-  at += WAIT;
-  for(const [a,l,d] of [...mv].reverse()){ plan.push({m:[a,l,-d], at, d:SOLVE}); at += SOLVE; }
-  const end = at + HOLD; let done = 0, W, H, leave = 0, gone = false;
-  const fit = () => { const r = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; cv.width = W*r; cv.height = H*r; g.setTransform(r,0,0,r,0,0); };
-  fit(); addEventListener("resize", fit);
-  const turn = ([a,l,d]) => { for(const q of P) if(q.p[a] === l){ q.p = rot(q.p,a,d*Math.PI/2).map(Math.round); q.f.forEach(f => f.n = rot(f.n,a,d*Math.PI/2).map(Math.round)); } };
-  const CAM = 9;
-  /* a square with rounded corners, in the plane of the face */
-  const RND = (h,rd) => [[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]].flatMap(([x,y,q]) => [0,1,2,3].map(k => { const t=(q+k/3)*Math.PI/2; return [x*(h-rd)+rd*Math.cos(t), y*(h-rd)+rd*Math.sin(t)]; }));
-  function poly(pts, col){ g.fillStyle = g.strokeStyle = col; g.beginPath(); pts.forEach((p,i) => i ? g.lineTo(p[0],p[1]) : g.moveTo(p[0],p[1])); g.closePath(); g.fill(); g.stroke(); }
-  function draw(yaw, tilt, size, cx, cy, act, ang){
-    g.clearRect(0,0,W,H); g.lineJoin = "round";
-    const view = v => rot(rot(v,1,yaw),0,tilt), cam = rot(rot([0,0,CAM],0,-tilt),1,-yaw);
-    const a = act ? act[0] : 1, k = cam[a];
-    const layer = l => { /* far slices first, so a turning slice never overlaps wrongly */
-      const T = act && l === act[1] ? v => rot(v,a,ang) : v => v;
-      P.filter(q => q.p[a] === l).map(q => { const c = T(q.p); return {q, d:Math.hypot(c[0]-cam[0],c[1]-cam[1],c[2]-cam[2])}; }).sort((x,y) => y.d-x.d).forEach(({q}) => q.f.forEach(f => {
-        const n = T(f.n), o = T(q.p.map((v,i) => v+f.n[i]*.5));
-        if(n[0]*(cam[0]-o[0])+n[1]*(cam[1]-o[1])+n[2]*(cam[2]-o[2]) <= 0) return;
-        const u = f.n[0] ? [0,1,0] : [1,0,0], w = f.n[2] ? [0,1,0] : [0,0,1];
-        const sq = (h,rd) => (rd ? RND(h,rd) : [[-h,-h],[h,-h],[h,h],[-h,h]]).map(([i,j]) => { const v = view(T(q.p.map((c,m) => c+f.n[m]*.5+u[m]*i+w[m]*j))), z = size*CAM/(CAM-v[2]); return [cx+v[0]*z, cy-v[1]*z]; });
-        g.lineWidth = size*.04; poly(sq(.47), "#0c0c0e");
-        if(!f.c) return;
-                const m = view(n), lit = Math.min(1, .84+m[1]*.2-m[0]*.12+m[2]*.1); /* light from upper left */
-        g.lineWidth = .5; poly(sq(.44,.11), "rgb("+[1,3,5].map(i => Math.round(parseInt(f.c.slice(i,i+2),16)*lit)).join()+")");
-      }));
-    };
-    (k > 1.5 ? [-1,0,1] : k < -1.5 ? [1,0,-1] : [-1,1,0]).forEach(layer);
-  }
-  const io = v => v<.5 ? 2*v*v : 1-(2-2*v)**2/2, out = v => 1-(1-v)**3;
-  let t0 = 0;
-  function finish(now){ if(leave) return; leave = now; box.classList.add("bye"); }
-  function close(){ if(gone) return; gone = true; root.classList.remove("opening"); box.remove(); removeEventListener("resize", fit); removeEventListener("keydown", key); }
-  function step(now){
-    if(gone) return; t0 = t0 || now; const t = now-t0;
-    while(done < plan.length && t >= plan[done].at+plan[done].d) turn(plan[done++].m);
-    const c = plan[done], on = c && t >= c.at, inn = out(Math.min(1,t/600));
-    let size = Math.min(W*.19, H*.115)*(.4+.6*inn);
-    if(t > end) finish(now);
-    const l = leave ? Math.min(1,(now-leave)/OUT) : 0; size *= 1+l*l*5;
-    draw(-1.6+t*.00062+inn*.9, .52+Math.sin(t*.0012)*.1, size, W/2, H*.42, on ? c.m : null, on ? io((t-c.at)/c.d)*c.m[2]*Math.PI/2 : 0);
-    if(leave && l >= 1) return close();
-    requestAnimationFrame(step);
-  }
-  const key = e => { if(["Escape","Enter"," "].includes(e.key)){ e.preventDefault(); finish(performance.now()); } };
-  addEventListener("keydown", key); box.addEventListener("click", () => finish(performance.now()));
-  setTimeout(close, end+3000); /* safety: the shop always opens */
-  requestAnimationFrame(step);
-  window.introCheck = () => ({done, total:plan.length, end, solved:N.every((n,i) => { const c = new Set(P.flatMap(q => q.f.filter(f => f.c && f.n.every((v,k) => v===n[k])).map(f => f.c))); return c.size===1; })});
-})();
-</script>
 
 <header>
   <div class="wrap">
     <a class="logo" href="#top"><img src="images/logo-v2.png" width="46" height="46" alt=""><span id="shopName"></span></a>
-    <nav><a href="#shop" data-t="navShop"></a><a href="#how" data-t="navHow"></a><a href="#contact" data-t="navContact"></a></nav>
+    <nav><a href="#shop" data-t="navShop"></a><a href="#how" data-t="navHow"></a><a href="#learn" data-t="navLearn"></a><a href="#contact" data-t="navContact"></a></nav>
     <button class="lang" id="lang" aria-label="Switch language / ປ່ຽນພາສາ"></button>
     <button class="cartbtn" id="openCart"><span data-t="cart"></span> <b id="count">0</b></button>
   </div>
 </header>
 
+<nav class="sub" aria-label="Menu"><a href="#shop" data-t="navShop"></a><a href="#how" data-t="navHow"></a><a href="#learn" data-t="navLearn"></a><a href="#contact" data-t="navContact"></a></nav>
+
 <section class="hero" id="top">
-  <picture class="cover">
-    <source media="(max-width:600px)" srcset="images/cover-phone-v2.jpg" width="1080" height="1262">
-    <img src="images/cover-wide-v2.jpg" width="1920" height="640" alt="Not_mejame, speedcube store, Laos">
-  </picture>
+  <div class="cover"><picture>
+    <source media="(max-width:600px)" srcset="images/cover-phone-v3.webp" width="1080" height="1262">
+    <img src="images/cover-wide-v3.webp" width="1920" height="640" alt="Not_mejame, speedcube store, Laos">
+  </picture><canvas id="coverCube" aria-hidden="true"></canvas></div>
   <div class="introbox"><div class="wrap intro">
     <div><h1 data-t="heroTitle"></h1><p data-t="heroText"></p></div>
     <a class="cta" href="#shop" data-t="heroCta"></a>
@@ -399,6 +353,16 @@ if(true) (() => {
   </div>
 </div>
 
+<section class="pg" id="learn-page" role="dialog" aria-labelledby="lTitle" hidden>
+  <div class="ltop"><div class="wrap">
+    <button class="pclose" id="closeLearn" style="right:0;top:0">×</button>
+    <div><h2 id="lTitle" data-t="lTitle"></h2><p data-t="lIntro"></p></div>
+    <div class="play"><canvas id="learnCube" role="img" aria-label="3×3"></canvas><div class="keys" id="keys"></div></div>
+  </div></div>
+  <div id="lessons"></div>
+  <div class="soon"><div class="wrap"><h3 data-t="lSoon"></h3><p data-t="lSoonText"></p><a id="lTik" target="_blank" rel="noopener"></a></div></div>
+</section>
+
 <section class="pv" id="pv" role="dialog" aria-modal="false" aria-labelledby="pvName" hidden></section>
 
 <div class="toast" id="toast" role="status"></div>
@@ -427,9 +391,27 @@ let PRODUCTS = build(DATA.products);
 
 const T = {
  en:{
-  navShop:"Shop", navHow:"How to order", navContact:"Contact", cart:"Cart",
+  navShop:"Shop", navHow:"How to order", navContact:"Contact", navLearn:"Learn", cart:"Cart",
   heroTitle:"Speed cubes, delivered across Laos",
   heroText:"Magnetic 3×3 speed cubes from Swift Block and GAN, for beginners and racers. Fill your cart and send us your order on WhatsApp in under a minute.",
+  lTitle:"Learn to solve it, then solve it fast", lIntro:"Press a letter and watch the cube turn. Each letter is one side; the mark ' means turn it the other way.",
+  lShuffle:"Shuffle", lSolve:"Solve", lWatch:"Watch", lSoon:"Video lessons are coming", lSoonText:"We are preparing step-by-step videos. Follow us to see them first.", lFollow:"Follow on TikTok",
+  lessons:[
+   ["The six letters","Every cube guide in the world uses these. Turn each side clockwise, as if you were looking straight at it.",[
+     ["R and L","The right side and the left side.","R L"],["U and D","U is the top, D is the bottom.","U D"],["F and B","F is the front, B is the back.","F B"]]],
+   ["Your first solve","Seven steps. Go slowly and learn one step a day.",[
+     ["1. White cross","Make a white plus on one side. Each edge must also match the colour of the centre next to it."],
+     ["2. White corners","Hold white at the bottom. Repeat these four moves until the corner drops in.","R U R' U'"],
+     ["3. Middle layer","Put the four middle edges in place. This one sends an edge to the right.","U R U' R' U' F' U F"],
+     ["4. Yellow cross","Turn yellow to the top, then use this one to three times.","F R U R' U' F'"],
+     ["5. Match the yellow edges","Swaps two edges on top so they match the sides.","R U R' U R U2 R' U"],
+     ["6. Place the corners","Moves three corners round until each is in its own place.","U R U' L' U R' U' L"],
+     ["7. Turn the corners","Repeat for each corner until yellow is up. The cube looks broken halfway: keep going.","R' D' R D"]]],
+   ["Getting faster","Once you can solve it without help, work on these.",[
+     ["Turn slowly, never stop","Pauses cost more time than slow hands. While you do one step, look for the next piece."],
+     ["Use your fingers","Push the top with your index finger instead of moving your whole hand."],
+     ["Learn CFOP","The method most fast solvers use: cross, first two layers together, then two steps for the top."],
+     ["Time an average","Do five solves, drop the best and the worst, and average the other three. That is your real speed."]]]],
   heroCta:"Browse the shop", perk1:"Pay by bank transfer or QR", perk2:"Shipped with HAL or Anousith", perk3:"Every cube checked before it ships",
   shopTitle:"Shop", search:"Search products", all:"All", cubes:"Cubes", puzzles:"Other puzzles", acc:"Accessories",
   ready:"Ready to ship", readyN:n=>`Ready to ship · ${n} in stock`, pre:"Pre-order", preD:d=>`Pre-order · ${d} days`, out:"Sold out", split:(a,b)=>`${a} ready to ship + ${b} pre-order`, maxed:"That's all we have in stock right now", sheetFail:"",
@@ -454,9 +436,27 @@ const T = {
   msg:{order:"New order", date:"Date", sub:"Subtotal", total:"TOTAL", ship:"Shipping: paid at branch", name:"Name", phone:"Phone", courier:"Courier", prov:"Province", branch:"Branch / location", ask:"please advise", pay:"Payment", note:"Notes"}
  },
  lo:{
-  navShop:"ສິນຄ້າ", navHow:"ວິທີສັ່ງຊື້", navContact:"ຕິດຕໍ່", cart:"ກະຕ່າ",
+  navShop:"ສິນຄ້າ", navHow:"ວິທີສັ່ງຊື້", navContact:"ຕິດຕໍ່", navLearn:"ຮຽນຫຼິ້ນ", cart:"ກະຕ່າ",
   heroTitle:"ຣູບິກສະປີດ ສົ່ງເຖິງທ່ານທົ່ວລາວ",
   heroText:"ຣູບິກ 3×3 ແມ່ເຫຼັກ ຈາກ Swift Block ແລະ GAN ສຳລັບມືໃໝ່ ແລະ ນັກແຂ່ງ. ເລືອກໃສ່ກະຕ່າ ແລ້ວສົ່ງອໍເດີຫາພວກເຮົາທາງ WhatsApp ພາຍໃນນາທີດຽວ.",
+  lTitle:"ຮຽນແກ້ຣູບິກ ແລ້ວແກ້ໃຫ້ໄວ", lIntro:"ກົດຕົວອັກສອນ ແລ້ວເບິ່ງຣູບິກໝຸນ. ແຕ່ລະຕົວ = ໜຶ່ງດ້ານ; ເຄື່ອງໝາຍ ' = ໝຸນກັບທາງ.",
+  lShuffle:"ສັບ", lSolve:"ແກ້", lWatch:"ເບິ່ງ", lSoon:"ວິດີໂອສອນ ກຳລັງຈະມາ", lSoonText:"ພວກເຮົາກຳລັງກຽມວິດີໂອສອນເທື່ອລະຂັ້ນ. ຕິດຕາມໄວ້ ເພື່ອເບິ່ງກ່ອນໃຜ.", lFollow:"ຕິດຕາມໃນ TikTok",
+  lessons:[
+   ["ຕົວອັກສອນ 6 ຕົວ","ຄູ່ມືຣູບິກທົ່ວໂລກໃຊ້ຕົວອັກສອນເຫຼົ່ານີ້. ໝຸນຕາມເຂັມໂມງ ຄືກັບກຳລັງເບິ່ງດ້ານນັ້ນຊື່ໆ.",[
+     ["R ແລະ L","ດ້ານຂວາ ແລະ ດ້ານຊ້າຍ.","R L"],["U ແລະ D","U = ດ້ານເທິງ, D = ດ້ານລຸ່ມ.","U D"],["F ແລະ B","F = ດ້ານໜ້າ, B = ດ້ານຫຼັງ.","F B"]]],
+   ["ແກ້ໄດ້ຄັ້ງທຳອິດ","ມີ 7 ຂັ້ນຕອນ. ຄ່ອຍໆຮຽນ ມື້ລະຂັ້ນກໍໄດ້.",[
+     ["1. ກາກະບາດສີຂາວ","ເຮັດເຄື່ອງໝາຍບວກສີຂາວໃນດ້ານໜຶ່ງ. ສີດ້ານຂ້າງຂອງແຕ່ລະຊິ້ນ ຕ້ອງກົງກັບສີກາງນຳ."],
+     ["2. ມຸມສີຂາວ","ຈັບໃຫ້ສີຂາວຢູ່ລຸ່ມ. ເຮັດ 4 ທ່ານີ້ຊ້ຳໆ ຈົນກວ່າມຸມຈະເຂົ້າບ່ອນ.","R U R' U'"],
+     ["3. ຊັ້ນກາງ","ໃສ່ 4 ຊິ້ນຂອງຊັ້ນກາງ. ທ່ານີ້ສົ່ງຊິ້ນໄປທາງຂວາ.","U R U' R' U' F' U F"],
+     ["4. ກາກະບາດສີເຫຼືອງ","ເອົາສີເຫຼືອງຂຶ້ນເທິງ ແລ້ວເຮັດທ່ານີ້ 1 ຫາ 3 ຄັ້ງ.","F R U R' U' F'"],
+     ["5. ຈັດຂອບສີເຫຼືອງ","ສະຫຼັບ 2 ຊິ້ນດ້ານເທິງ ໃຫ້ກົງກັບສີດ້ານຂ້າງ.","R U R' U R U2 R' U"],
+     ["6. ຈັດມຸມໃຫ້ຖືກບ່ອນ","ຍ້າຍ 3 ມຸມວົນກັນ ຈົນແຕ່ລະມຸມຢູ່ຖືກບ່ອນ.","U R U' L' U R' U' L"],
+     ["7. ໝຸນມຸມ","ເຮັດຊ້ຳແຕ່ລະມຸມ ຈົນສີເຫຼືອງຢູ່ເທິງ. ລະຫວ່າງທາງຣູບິກຈະເບິ່ງຄືເພ: ໃຫ້ເຮັດຕໍ່ໄປ.","R' D' R D"]]],
+   ["ແກ້ໃຫ້ໄວຂຶ້ນ","ເມື່ອແກ້ໄດ້ເອງແລ້ວ ໃຫ້ຝຶກສິ່ງເຫຼົ່ານີ້.",[
+     ["ໝຸນຊ້າ ແຕ່ບໍ່ຢຸດ","ການຢຸດຄິດເສຍເວລາຫຼາຍກວ່າມືຊ້າ. ໃນຂະນະເຮັດຂັ້ນໜຶ່ງ ໃຫ້ຫາຊິ້ນຕໍ່ໄປ."],
+     ["ໃຊ້ນິ້ວມື","ໃຊ້ນິ້ວຊີ້ຍູ້ດ້ານເທິງ ແທນການຍ້າຍທັງມື."],
+     ["ຮຽນວິທີ CFOP","ວິທີທີ່ນັກແກ້ໄວສ່ວນຫຼາຍໃຊ້: ກາກະບາດ, 2 ຊັ້ນທຳອິດພ້ອມກັນ, ແລ້ວ 2 ຂັ້ນສຳລັບດ້ານເທິງ."],
+     ["ຈັບເວລາສະເລ່ຍ","ແກ້ 5 ຄັ້ງ, ຕັດຄັ້ງໄວສຸດ ແລະ ຊ້າສຸດອອກ, ແລ້ວສະເລ່ຍ 3 ຄັ້ງທີ່ເຫຼືອ. ນັ້ນຄືຄວາມໄວແທ້ຂອງທ່ານ."]]]],
   heroCta:"ເບິ່ງສິນຄ້າ", perk1:"ໂອນເງິນ ຫຼື ສະແກນ QR", perk2:"ຝາກສົ່ງຜ່ານ HAL ຫຼື ອານຸສິດ", perk3:"ກວດທຸກລູກກ່ອນສົ່ງ",
   shopTitle:"ສິນຄ້າ", search:"ຄົ້ນຫາສິນຄ້າ", all:"ທັງໝົດ", cubes:"ຣູບິກ", puzzles:"ປິດສະໜາອື່ນໆ", acc:"ອຸປະກອນເສີມ",
   ready:"ພ້ອມສົ່ງ", readyN:n=>`ພ້ອມສົ່ງ · ເຫຼືອ ${n} ລູກ`, pre:"ສັ່ງຈອງ", preD:d=>`ສັ່ງຈອງ · ${d} ມື້`, out:"ໝົດແລ້ວ", split:(a,b)=>`ພ້ອມສົ່ງ ${a} + ສັ່ງຈອງ ${b}`, maxed:"ມີໃນສະຕັອກເທົ່ານີ້", sheetFail:"",
@@ -594,7 +594,7 @@ function renderCart(){
   $("#tot").textContent = fmt(s) + (unpriced ? " " + t("plusAsk") : "");
   $("#checkout").disabled = !ids.length;
 }
-function renderAll(){ renderStatic(); renderFilters(); renderGrid(); renderCart(); renderShow(); if(cur) renderPv(); reveal(); }
+function renderAll(){ renderStatic(); renderFilters(); renderGrid(); renderCart(); renderShow(); renderLearn(); if(cur) renderPv(); reveal(); }
 
 function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),1800); }
 
@@ -841,7 +841,115 @@ function frame(){
 const tick = () => { if(!ticking){ ticking = true; requestAnimationFrame(frame); } };
 addEventListener("scroll", tick, {passive:true}); addEventListener("resize", tick);
 
+/* ---------- a real 3×3, drawn live ---------- */
+const FACE = {R:[0,1,-1], L:[0,-1,1], U:[1,1,-1], D:[1,-1,1], F:[2,1,-1], B:[2,-1,1]};
+const parseAlg = a => a.trim().split(/\s+/).map(m => { const [x,l,d] = FACE[m[0]]; return [x, l, m[1]==="'" ? -d : m[1]==="2" ? d*2 : d]; });
+class Cube3D{
+  constructor(cv, {yaw=-.62, tilt=.62, roll=0, scale=.135, spin=0, idle=null}){
+    Object.assign(this, {cv, g:cv.getContext("2d"), yaw, tilt, roll, scale, spin, idle, q:[], hist:[], act:null, vis:false, drag:null, last:0, raf:0});
+    const N = [[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[1,0,0],[-1,0,0]], C = ["#fafafa","#ffd500","#d8071c","#ff6a00","#1f74dc","#0aa14b"];
+    this.P = [];
+    for(let x=-1;x<2;x++) for(let y=-1;y<2;y++) for(let z=-1;z<2;z++) if(x||y||z)
+      this.P.push({mid:Math.abs(x)+Math.abs(y)+Math.abs(z)===1, p:[x,y,z], f:N.map((n,i) => ({n, c:n[0]*x+n[1]*y+n[2]*z===1 ? C[i] : null}))});
+    cv.addEventListener("pointerdown", e => { this.drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", e => { if(!this.drag) return; this.yaw += (e.clientX-this.drag[0])*.011; if(e.pointerType==="mouse") this.tilt = Math.max(-1.2, Math.min(1.2, this.tilt+(e.clientY-this.drag[1])*.008)); this.drag = [e.clientX, e.clientY]; if(!this.raf) this.draw(); });
+    ["pointerup","pointercancel"].forEach(k => cv.addEventListener(k, () => this.drag = null));
+    new ResizeObserver(() => this.fit()).observe(cv);
+    new IntersectionObserver(e => { this.vis = e[e.length-1].isIntersecting; this.wake(); }).observe(cv);
+    document.addEventListener("visibilitychange", () => this.wake());
+    this.fit();
+  }
+  static rot(v,a,t){ const c=Math.cos(t), s=Math.sin(t), i=(a+1)%3, j=(a+2)%3, r=[v[0],v[1],v[2]]; r[i]=v[i]*c-v[j]*s; r[j]=v[i]*s+v[j]*c; return r; }
+  fit(){ const w = this.cv.clientWidth, r = Math.min(devicePixelRatio||1, 2); if(!w) return; this.w = w; this.cv.width = this.cv.height = Math.round(w*r); this.g.setTransform(r,0,0,r,0,0); this.draw(); }
+  turn([a,l,d]){ for(const q of this.P) if(q.p[a]===l){ q.p = Cube3D.rot(q.p,a,d*Math.PI/2).map(Math.round); q.f.forEach(f => f.n = Cube3D.rot(f.n,a,d*Math.PI/2).map(Math.round)); } }
+  add(moves, ms, undo=false){ for(const m of moves) this.q.push({m, ms:ms*(Math.abs(m[2])===2?1.5:1), undo}); this.wake(); }
+  shuffle(n=9, ms=170){ const o = []; let la = -1; while(o.length<n){ const a = Math.random()*3|0; if(a===la) continue; la = a; o.push([a, Math.random()<.5?-1:1, Math.random()<.5?-1:1]); } this.add(o, ms); }
+  solve(ms=230){ const all = [...this.hist, ...(this.act&&!this.act.undo ? [this.act.m] : [])]; this.q = []; if(this.act && this.act.undo) all.pop(); this.add(all.reverse().map(([a,l,d]) => [a,l,-d]), ms, true); }
+  get solved(){ return [0,1,2].every(a => [-1,1].every(l => new Set(this.P.flatMap(q => q.f.filter(f => f.c && f.n[a]===l).map(f => f.c))).size===1)); }
+  wake(){ if(this.raf || !this.vis || document.hidden || !this.g) return; this.last = 0; this.raf = requestAnimationFrame(t => this.step(t)); }
+  step(now){
+    this.raf = 0; if(!this.vis || document.hidden) return;
+    const dt = this.last ? Math.min(60, now-this.last) : 16; this.last = now;
+    if(!this.drag && !calm.matches) this.yaw += this.spin*dt;
+    if(!this.act && this.q.length){ this.act = this.q.shift(); this.act.t = 0; }
+    if(this.act){ this.act.t += dt/(calm.matches ? 1 : this.act.ms);
+      if(this.act.t >= 1){ this.turn(this.act.m); if(this.act.undo) this.hist.pop(); else this.hist.push(this.act.m); this.act = null; } }
+    else if(this.idle && !calm.matches) this.idle(this, dt);
+    this.draw();
+    if(this.act || this.q.length || this.idle || this.spin) this.wake2();
+  }
+  wake2(){ if(!calm.matches || this.act || this.q.length) this.raf = requestAnimationFrame(t => this.step(t)); }
+  draw(){
+    const {g, w} = this; if(!g || !w) return; const rot = Cube3D.rot, CAM = 10, size = w*this.scale, mid = w/2;
+    g.clearRect(0,0,w,w); g.lineJoin = "round";
+    const view = v => rot(rot(rot(v,1,this.yaw),0,this.tilt),2,this.roll), cam = rot(rot(rot([0,0,CAM],2,-this.roll),0,-this.tilt),1,-this.yaw);
+    const act = this.act && this.act.m, e = this.act ? this.act.t : 0, ang = act ? (e<.5 ? 2*e*e : 1-(2-2*e)**2/2)*act[2]*Math.PI/2 : 0, ax = act ? act[0] : 1, k = cam[ax];
+    const poly = (p, col) => { g.fillStyle = col; g.beginPath(); p.forEach((q,i) => i ? g.lineTo(q[0],q[1]) : g.moveTo(q[0],q[1])); g.closePath(); g.fill(); };
+    /* far slices first, then far pieces, so nothing overlaps wrongly */
+    (k>1.5 ? [-1,0,1] : k<-1.5 ? [1,0,-1] : [-1,1,0]).forEach(l => {
+      const T = act && l===act[1] ? v => rot(v,ax,ang) : v => v;
+      this.P.filter(q => q.p[ax]===l).map(q => { const c = T(q.p); return {q, d:Math.hypot(c[0]-cam[0],c[1]-cam[1],c[2]-cam[2])}; }).sort((x,y) => y.d-x.d).forEach(({q}) => q.f.forEach(f => {
+        const n = T(f.n), o = T(q.p.map((v,i) => v+f.n[i]*.5));
+        if(n[0]*(cam[0]-o[0])+n[1]*(cam[1]-o[1])+n[2]*(cam[2]-o[2]) <= 0) return;
+        const u = f.n[0] ? [0,1,0] : [1,0,0], t = f.n[2] ? [0,1,0] : [0,0,1];
+        const at = (i,j) => { const v = view(T(q.p.map((c,m) => c+f.n[m]*.5+u[m]*i+t[m]*j))), z = size*CAM/(CAM-v[2]); return [mid+v[0]*z, mid-v[1]*z]; };
+        const sq = (h,rd,dx=0) => [[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]].flatMap(([x,y,c]) => [0,1,2,3,4].map(s => { const a=(c+s/4)*Math.PI/2; return at(x*(h-rd)+rd*Math.cos(a)+dx, y*(h-rd)+rd*Math.sin(a)+dx); }));
+        poly([[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([i,j]) => at(i,j)), f.c ? "#101013" : "#1a1b1f");
+        if(!f.c) return;
+        const m = view(n), lit = Math.min(1.04, .86+m[1]*.2-m[0]*.12+m[2]*.08), rgb = [1,3,5].map(i => parseInt(f.c.slice(i,i+2),16));
+        const shade = (b,add=0) => "rgb("+rgb.map(c => Math.min(255, Math.round(c*b+add))).join()+")", rd = q.mid ? .27 : .13;
+        poly(sq(.475,rd), shade(lit*.74));                       /* moulded edge */
+        const A = at(-.44,-.44), B = at(.44,.44), top = A[1]<B[1] ? A : B, bot = top===A ? B : A, gr = g.createLinearGradient(...top,...bot);
+        gr.addColorStop(0, shade(lit, 26)); gr.addColorStop(.55, shade(lit)); gr.addColorStop(1, shade(lit*.9));
+        poly(sq(.44,rd*.9), gr);
+      }));
+    });
+  }
+}
+/* cover: rests solved, shuffles, solves itself, again and again; can be spun by hand */
+let rest = 900;
+const coverCube = new Cube3D($("#coverCube"), {yaw:-.62, tilt:.66, roll:-.2, scale:.133, spin:.00028, idle:(c,dt) => {
+  if((rest -= dt) > 0) return; if(c.hist.length){ c.solve(230); rest = 2600; } else { c.shuffle(10, 210); rest = 500; }
+}});
+
+/* ---------- learn page ---------- */
+let learnCube = null;
+function renderLearn(){
+  $("#closeLearn").setAttribute("aria-label", t("close"));
+  $("#keys").innerHTML = ["R","U","F","L","D","B"].flatMap(m => [m, m+"'"]).sort((a,b) => a.length-b.length).map(m => `<button data-alg="${m}">${m}</button>`).join("") + `<button class="wide" data-do="shuffle">${esc(t("lShuffle"))}</button><button class="wide" data-do="solve">${esc(t("lSolve"))}</button>`;
+  $("#lessons").innerHTML = t("lessons").map(([h,p,l]) => `<section class="les"><div class="wrap"><h3>${esc(h)}</h3><p>${esc(p)}</p><ul class="ls">${l.map(([b,x,alg]) => `<li><b>${esc(b)}</b><span>${esc(x)}</span>${alg?`<button data-alg="${esc(alg)}" data-show aria-label="${esc(t("lWatch")+": "+alg)}">▶ ${esc(alg)}</button>`:""}</li>`).join("")}</ul></div></section>`).join("");
+  $("#lTik").textContent = t("lFollow"); $("#lTik").hidden = !SHOP.tiktok; $("#lTik").href = "https://www.tiktok.com/@"+encodeURIComponent(String(SHOP.tiktok||"").replace(/^@/,""));
+}
+const learnOpen = () => !$("#learn-page").hidden;
+let learnPushed = false;
+function openLearn(push){
+  if(learnOpen()) return; if(cur) hidePv();
+  root.style.setProperty("--hh", $("header").offsetHeight+"px");
+  vt("learn", () => { $("#learn-page").hidden = false; $("#learn-page").scrollTop = 0; root.classList.add("lock"); if(!learnCube) learnCube = new Cube3D($("#learnCube"), {yaw:-.6, tilt:.55, scale:.165}); });
+  if(push) try{ history.pushState({}, "", "#learn"); learnPushed = true; }catch{}
+}
+function closeLearn(back){
+  if(!learnOpen()) return; vt("learn", () => { $("#learn-page").hidden = true; if(!cur) root.classList.remove("lock"); });
+  if(back){ if(learnPushed) history.back(); else setUrl(null, false); } learnPushed = false;
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  if(a.getAttribute("href")==="#learn"){ e.preventDefault(); openLearn(true); }
+  else if(learnOpen()){ $("#learn-page").hidden = true; root.classList.remove("lock"); learnPushed = false; }
+});
+$("#closeLearn").addEventListener("click", () => closeLearn(true));
+$("#learn-page").addEventListener("click", e => {
+  const b = e.target.closest("[data-alg],[data-do]"); if(!b || !learnCube) return;
+  if(b.dataset.do==="shuffle") return learnCube.shuffle(14, 110);
+  if(b.dataset.do==="solve") return learnCube.solve(170);
+  if("show" in b.dataset) $("#learn-page").scrollTo({top:$("#learnCube").offsetTop-10, behavior:calm.matches?"auto":"smooth"});
+  learnCube.add(parseAlg(b.dataset.alg), "show" in b.dataset ? 480 : 260);
+});
+document.addEventListener("keydown", e => { if(e.key==="Escape" && learnOpen() && !document.querySelector("#cart.on,#modal.on")) closeLearn(true); });
+addEventListener("popstate", () => { if(location.hash==="#learn") openLearn(false); else if(learnOpen()){ learnPushed = false; closeLearn(false); } });
+
 renderAll();
+if(location.hash==="#learn") openLearn(false);
 { const m = location.hash.match(/^#p\/(.+)/); if(m) openPv(decodeURIComponent(m[1]), false); }
 loadSheet();
 }
